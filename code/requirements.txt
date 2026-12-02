@@ -1,0 +1,4 @@
+# Python 3.12; standard library suffices for window_check.py, check_cosmic.py, independent.py, audit_checks.py and diamond.py (without --plot)
+mpmath==1.3.0
+matplotlib==3.10.8
+numpy==2.3.5

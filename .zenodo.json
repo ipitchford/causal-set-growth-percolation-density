@@ -1,0 +1,153 @@
+{
+ "title": "How often does causal-set growth look like percolation after a cosmic bounce?",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Causal-set theory models spacetime as a growing set of events ordered by &ldquo;can influence&rdquo;. In the classical sequential growth models of Rideout and Sorkin, each new event chooses its past at random, with probabilities set by an infinite list of couplings; the simplest choice, transitive percolation, has a single parameter p. A <em>post</em> is an event that every earlier event precedes and every later event follows: the universe squeezes through a single event and re-expands, a model of a cosmic bounce. After a post with n ancestors the new era grows under renormalised couplings. Martín, O'Connor, Rideout and Sorkin (Physical Review D, 2001) showed that these need not settle down and conjectured that they nevertheless look like percolation for almost every n.</p><p><strong>Results.</strong> (1) The conjecture holds with the sharp rate: for every nonnegative coupling sequence with positive first coupling, at most O(log N) of the first N ancestor counts fail any fixed finite test, and a strictly positive model attains this order. (2) Whole histories: summed over the first N ancestor counts, the total-variation error between the law of the first H births after the post and percolation is at most 27&nbsp;H<sup>3</sup>&nbsp;[1&nbsp;+&nbsp;log(N+H)], with a constant independent of the couplings. (3) Realised posts: in any realisation only a few posts are exceptional; under a lower bound on coupling ratios a positive fraction of any prescribed sequence of indices are posts. (4) An observable exception: in one strictly positive model, the interval between consecutive posts at specified exceptional posts is a four-element diamond with limiting frequency 15.44%, while no percolation law or mixture exceeds 8.192%; other models approach the ceiling 1/2. (5) Complex (quantum) growth: a phase-energy condition gives amplitudes on infinite histories even when coupling phases wind for ever; the whole future of a late post approaches percolation; interference can cancel the amplitude of a unique origin at any prescribed birth.</p><p><strong>Limits.</strong> The effective percolation parameter need not converge: the theorems prove closeness to the percolation family, not convergence to one member. The window exponent 3 is sufficient, not known to be optimal. Sampling at realised posts with positive frequency needs a lower bound on coupling ratios. The 15.44% and 1/2 models are constructed witnesses. Classical sequential growth is a precursor model whose continuum limits are not like Minkowski space, and nothing here is an observational prediction. Credit: Martín, O'Connor, Rideout and Sorkin (problem, renormalisation map, oscillating example); Brightwell and Georgiou (Lemma 5.1, the monotone-mean inequality; the telescoping identity is the new step); Alon, Bollobás, Brightwell and Janson (post density); Surya and Zalel (complex growth, extension criterion, and the expectation that interference can preclude a unique origin); Dowker, Johnston and Surya (non-extension of complex percolation).</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF) with two figures; Supplement S1 (a model with infinitely many posts of vanishing density); six Python programs that check the finite identities, constants, the diamond enclosure, the window bound on test inputs and the complex amplitude in exact rational or fixed-precision arithmetic; their outputs; the bibliography; a machine-readable index; a prior-art note; a research-gate record; a review summary; a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with exact computational checks. Internal AI-assisted review only: a five-role Claude review panel, an AI-assisted adversarial review and a later proof audit by Codex (gpt-6-astra), one revision round with extensions, a re-review and a proof audit with an independent exact attack on the window theorem, and clean replays with negative controls. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-02",
+ "keywords": [
+  "causal sets",
+  "classical sequential growth",
+  "transitive percolation",
+  "cosmic renormalisation",
+  "posts",
+  "exchangeable sequences",
+  "quantum measure",
+  "complex sequential growth"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, figures, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/causal-set-growth-percolation-density/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/causal-set-growth-percolation-density/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://www.icts.res.in/sites/default/files/seminar%20doc%20files/ICTS%20Bengaluru%202025%20new%20%281%29.pdf",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1103/physrevd.63.084026",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/physrevd.61.024002",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/rsa.20278",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aoap/1177005202",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1063/1.1519668",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1063/1.1922070",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/physrevd.67.084031",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-3-319-24298-9_15",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aop/1176994663",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1751-8113/43/50/505305",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.crhy.2017.03.002",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/ace149",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s10955-018-2080-3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1023/a:1003629312096",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1111/j.1467-9574.1978.tb01387.x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aos/1176349952",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s41114-019-0023-1",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/ab987f",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:gr-qc/0009063",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:0809.2258",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:1510.05612",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2003.11311",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

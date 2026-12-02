@@ -1,0 +1,295 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (2 December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1 and 8 and the provenance section). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "The MORS density conjecture holds with the sharp rate: at most O(log N) of the first N ancestor counts fail any fixed finite ratio test, for every nonnegative coupling sequence with t_1 > 0; a strictly positive input attains this order (limits 19/7, 63/19, gap 20/533)",
+   "unit": "statement",
+   "paperLocation": "Theorem 3.1, Theorem 6.1",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv search (all fields); Semantic Scholar lists of works citing MORS 2001 (46), Brightwell-Georgiou 2010 and Surya-Zalel 2020 (13); web search 2023-2026; the Evidence Press corpus",
+     "query": "\"cosmic renormalization\" OR \"cosmic renormalisation\"; \"classical sequential growth\"; \"sequential growth\" posts; \"complex sequential growth\"; \"quantum sequential growth\"; \"causal set\" posts; MORS conjecture proof; CSG \"infinitely many posts\" theorem"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: MORS (arXiv gr-qc/0009063), Rideout-Sorkin, Brightwell-Georgiou (author preprint), Surya-Zalel (arXiv:2003.11311), Dowker-Johnston-Surya, Alon-Bollobas-Brightwell-Janson, Bombelli-Seggev-Watson, Foss-Konstantopoulos, Brightwell-Luczak, Surya review, Dowker 2025 slides, and later works citing MORS and Surya-Zalel",
+     "query": "renormalisation map and conjecture wording (MORS Sec. 7); Lemma 5.1 (BG); Eq. (45), Corollary 3.6, Claim 3.9, Eq. (67) and the expectation after it (SZ); non-extension of complex percolation (DJS); post density (ABBJ Lemma 3.1)"
+    }
+   ],
+   "closestPriorWork": "Martin-O'Connor-Rideout-Sorkin 2001 (conjecture, convergence when t_n^(1/n) has a limit, oscillating example); Surya 2019 Sec. 6.1 (records it as a conjecture)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no proof or rate found in the works citing MORS; the problem and the oscillating example are MORS's"
+  },
+  {
+   "claim": "Whole finite histories: sum over n < N of d_TV(P_{n,H}, Q_{h_1(n),H}) <= 27 H^3 [1 + log(N+H)] for every admissible input; consequences for realised posts (Corollary 5.1) and positive post frequency under a ratio bound (Proposition 5.2)",
+   "unit": "statement",
+   "paperLocation": "Theorem 4.6, Corollary 5.1, Proposition 5.2",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv search (all fields); Semantic Scholar lists of works citing MORS 2001 (46), Brightwell-Georgiou 2010 and Surya-Zalel 2020 (13); web search 2023-2026; the Evidence Press corpus",
+     "query": "\"cosmic renormalization\" OR \"cosmic renormalisation\"; \"classical sequential growth\"; \"sequential growth\" posts; \"complex sequential growth\"; \"quantum sequential growth\"; \"causal set\" posts; MORS conjecture proof; CSG \"infinitely many posts\" theorem"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: MORS (arXiv gr-qc/0009063), Rideout-Sorkin, Brightwell-Georgiou (author preprint), Surya-Zalel (arXiv:2003.11311), Dowker-Johnston-Surya, Alon-Bollobas-Brightwell-Janson, Bombelli-Seggev-Watson, Foss-Konstantopoulos, Brightwell-Luczak, Surya review, Dowker 2025 slides, and later works citing MORS and Surya-Zalel",
+     "query": "renormalisation map and conjecture wording (MORS Sec. 7); Lemma 5.1 (BG); Eq. (45), Corollary 3.6, Claim 3.9, Eq. (67) and the expectation after it (SZ); non-extension of complex percolation (DJS); post density (ABBJ Lemma 3.1)"
+    }
+   ],
+   "closestPriorWork": "MORS (single-coupling ratios only); Alon-Bollobas-Brightwell-Janson 1994 (post density in the random graph order, used in Proposition 5.2)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "window theorem new within the searches; the post-density ingredient is ABBJ's"
+  },
+  {
+   "claim": "Observable exception: in one strictly positive model the diamond-between-posts frequency at specified exceptional posts converges to theta = 0.154442318074... (15.44%), above the percolation ceiling 256/3125 = 8.192%; other models approach 1/2",
+   "unit": "statement",
+   "paperLocation": "Corollary 6.2, Proposition 6.3, Remark 6.4",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv search (all fields); Semantic Scholar lists of works citing MORS 2001 (46), Brightwell-Georgiou 2010 and Surya-Zalel 2020 (13); web search 2023-2026; the Evidence Press corpus",
+     "query": "\"cosmic renormalization\" OR \"cosmic renormalisation\"; \"classical sequential growth\"; \"sequential growth\" posts; \"complex sequential growth\"; \"quantum sequential growth\"; \"causal set\" posts; MORS conjecture proof; CSG \"infinitely many posts\" theorem"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: MORS (arXiv gr-qc/0009063), Rideout-Sorkin, Brightwell-Georgiou (author preprint), Surya-Zalel (arXiv:2003.11311), Dowker-Johnston-Surya, Alon-Bollobas-Brightwell-Janson, Bombelli-Seggev-Watson, Foss-Konstantopoulos, Brightwell-Luczak, Surya review, Dowker 2025 slides, and later works citing MORS and Surya-Zalel",
+     "query": "renormalisation map and conjecture wording (MORS Sec. 7); Lemma 5.1 (BG); Eq. (45), Corollary 3.6, Claim 3.9, Eq. (67) and the expectation after it (SZ); non-extension of complex percolation (DJS); post density (ABBJ Lemma 3.1)"
+    }
+   ],
+   "closestPriorWork": "Brightwell-Dowker-Garcia-Henson-Sorkin 2003 (observables in causal set cosmology); MORS oscillating example",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "constructed witnesses; no earlier observable separation found"
+  },
+  {
+   "claim": "Complex growth with geometric moduli and nonzero normalisers: finite phase energy gives an amplitude measure on infinite histories with phases that may wind for ever; the future of a late post approaches originary percolation; interference can preclude a unique origin at any prescribed birth d >= 2 with all couplings nonzero",
+   "unit": "statement",
+   "paperLocation": "Theorems 7.1-7.2, Section 7.3, Proposition 7.3",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv search (all fields); Semantic Scholar lists of works citing MORS 2001 (46), Brightwell-Georgiou 2010 and Surya-Zalel 2020 (13); web search 2023-2026; the Evidence Press corpus",
+     "query": "\"cosmic renormalization\" OR \"cosmic renormalisation\"; \"classical sequential growth\"; \"sequential growth\" posts; \"complex sequential growth\"; \"quantum sequential growth\"; \"causal set\" posts; MORS conjecture proof; CSG \"infinitely many posts\" theorem"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: MORS (arXiv gr-qc/0009063), Rideout-Sorkin, Brightwell-Georgiou (author preprint), Surya-Zalel (arXiv:2003.11311), Dowker-Johnston-Surya, Alon-Bollobas-Brightwell-Janson, Bombelli-Seggev-Watson, Foss-Konstantopoulos, Brightwell-Luczak, Surya review, Dowker 2025 slides, and later works citing MORS and Surya-Zalel",
+     "query": "renormalisation map and conjecture wording (MORS Sec. 7); Lemma 5.1 (BG); Eq. (45), Corollary 3.6, Claim 3.9, Eq. (67) and the expectation after it (SZ); non-extension of complex percolation (DJS); post density (ABBJ Lemma 3.1)"
+    }
+   ],
+   "closestPriorWork": "Surya-Zalel 2020 (Corollary 3.6 criterion; extendible families with eventually constant phase; expectation of phase-cancellation preclusion, written there as q_1 != 0); Dowker-Johnston-Surya 2010 (complex percolation does not extend)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the preclusion construction confirms Surya-Zalel's expectation; the winding-phase criterion is new within the searches"
+  },
+  {
+   "claim": "Method: weight binary strings by the couplings to obtain a finite exchangeable law whose first two bits carry the renormalised couplings; covariance equals the spatial difference (equivalent to Brightwell-Georgiou Lemma 5.1) and total probability turns it into an exact increment of log h_i (telescoping budget); marked-element sampling for the window theorem",
+   "unit": "method",
+   "paperLocation": "Lemma 2.1, Remark 2.2, Section 1.5, Lemmas 4.1-4.5",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "arXiv search (all fields); Semantic Scholar lists of works citing MORS 2001 (46), Brightwell-Georgiou 2010 and Surya-Zalel 2020 (13); web search 2023-2026; the Evidence Press corpus",
+     "query": "\"cosmic renormalization\" OR \"cosmic renormalisation\"; \"classical sequential growth\"; \"sequential growth\" posts; \"complex sequential growth\"; \"quantum sequential growth\"; \"causal set\" posts; MORS conjecture proof; CSG \"infinitely many posts\" theorem"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works, read: MORS (arXiv gr-qc/0009063), Rideout-Sorkin, Brightwell-Georgiou (author preprint), Surya-Zalel (arXiv:2003.11311), Dowker-Johnston-Surya, Alon-Bollobas-Brightwell-Janson, Bombelli-Seggev-Watson, Foss-Konstantopoulos, Brightwell-Luczak, Surya review, Dowker 2025 slides, and later works citing MORS and Surya-Zalel",
+     "query": "renormalisation map and conjecture wording (MORS Sec. 7); Lemma 5.1 (BG); Eq. (45), Corollary 3.6, Claim 3.9, Eq. (67) and the expectation after it (SZ); non-extension of complex percolation (DJS); post density (ABBJ Lemma 3.1)"
+    }
+   ],
+   "closestPriorWork": "Brightwell-Georgiou 2010 Lemma 5.1 (the monotone-mean inequality); Diaconis-Freedman 1980 and Stam 1978 (sampling with and without replacement, as stated in their abstracts)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the monotone-mean inequality is BG's; the exact telescoping identity and its use as a logarithmic budget are new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Martin, X., O'Connor, D., Rideout, D. P. and Sorkin, R. D., Phys. Rev. D 63 (2001) 084026",
+   "usedFor": "renormalisation map, fixed points, convergence theorem, oscillating example, conjecture wording",
+   "readWhat": "arXiv gr-qc/0009063 v1 in full; Eqs. (5)-(8), Secs. 6-7",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevD.63.084026",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Rideout, D. P. and Sorkin, R. D., Phys. Rev. D 61 (1999) 024002",
+   "usedFor": "CSG transition probabilities",
+   "readWhat": "arXiv gr-qc/9904062 v3, Eqs. (10)-(12)",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevD.61.024002",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Brightwell, G. and Georgiou, N., Random Structures Algorithms 36 (2010) 218-250",
+   "usedFor": "Lemma 5.1; continuum limits not Minkowski-like",
+   "readWhat": "author preprint (26 January 2009) in full",
+   "evidenceLocator": "https://doi.org/10.1002/rsa.20278",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Surya, S. and Zalel, S., Class. Quantum Grav. 37 (2020) 195030",
+   "usedFor": "Eq. (45), Corollary 3.6, Claim 3.9, Eq. (67) and the expectation after it",
+   "readWhat": "arXiv:2003.11311 v1 in full (equation numbers refer to it)",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/ab987f",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dowker, F., Johnston, S. and Surya, S., J. Phys. A 43 (2010) 505305",
+   "usedFor": "non-extension of complex percolation",
+   "readWhat": "arXiv:1007.2725 v1, Sec. 4 Lemma 1 and Sec. 5",
+   "evidenceLocator": "https://doi.org/10.1088/1751-8113/43/50/505305",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Alon, N., Bollobas, B., Brightwell, G. and Janson, S., Ann. Appl. Probab. 4 (1994) 108-123",
+   "usedFor": "post density in the random graph order",
+   "readWhat": "journal scan, Lemma 3.1 and its proof, Lemma 3.2",
+   "evidenceLocator": "https://doi.org/10.1214/aoap/1177005202",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Bombelli, L., Seggev, I. and Watson, S., arXiv:0809.2258",
+   "usedFor": "finite-index post probabilities",
+   "readWhat": "v2, Theorems 2.1 and 3.1",
+   "evidenceLocator": "https://arxiv.org/abs/0809.2258",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Brightwell, G. and Luczak, M., The mathematics of causal sets (2016)",
+   "usedFor": "posts in CSG; conjectured threshold",
+   "readWhat": "arXiv:1510.05612, Sec. 3",
+   "evidenceLocator": "https://doi.org/10.1007/978-3-319-24298-9_15",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Surya, S., Living Rev. Relativ. 22 (2019) 5",
+   "usedFor": "status of the conjecture in 2019",
+   "readWhat": "arXiv:1903.11544 v2, Sec. 6.1",
+   "evidenceLocator": "https://doi.org/10.1007/s41114-019-0023-1",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Dowker, F., A dialogue between the mathematics and physics of discrete spacetime (ICTS lectures, 2025)",
+   "usedFor": "open problems on posts and self-tuning; Brightwell's unpublished criterion",
+   "readWhat": "slides 8-10",
+   "evidenceLocator": "https://www.icts.res.in/sites/default/files/seminar%20doc%20files/ICTS%20Bengaluru%202025%20new%20%281%29.pdf",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Foss, S. and Konstantopoulos, T., J. Stat. Phys. 173 (2018) 626-643",
+   "usedFor": "skeleton-point density",
+   "readWhat": "arXiv:1808.02726 v1, Lemma 1",
+   "evidenceLocator": "https://doi.org/10.1007/s10955-018-2080-3",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The effective percolation parameter h_1(n) need not converge",
+   "closingQuestion": "Does cosmic renormalisation select a percolation parameter?",
+   "triedOrSearched": "no: MORS's oscillating example shows it need not; the theorems prove closeness to the family",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Window exponent 3 not known to be optimal",
+   "closingQuestion": "What is the optimal exponent of H in Theorem 4.6?",
+   "triedOrSearched": "attempted in the revision round within a bounded budget; a heuristic suggests an exponent between 2 and 3; no proof",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (1) in Section 8",
+   "whyNotClosedNow": "Open problem (1) in Section 8"
+  },
+  {
+   "limitation": "Positive post frequency needs a lower bound on coupling ratios",
+   "closingQuestion": "Can realised posts be described without a ratio bound?",
+   "triedOrSearched": "Corollary 5.1 covers any realisation for the exceptional count; the frequency statement needs domination by a random graph order",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (2) in Section 8",
+   "whyNotClosedNow": "Open problem (2) in Section 8"
+  },
+  {
+   "limitation": "No necessary and sufficient phase condition for extension of complex growth",
+   "closingQuestion": "Which phase sequences with geometric moduli extend?",
+   "triedOrSearched": "finite phase energy is sufficient; complex percolation does not extend (DJS)",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem (3) in Section 8",
+   "whyNotClosedNow": "Open problem (3) in Section 8"
+  },
+  {
+   "limitation": "Physical scope: CSG is a precursor model; no observational prediction",
+   "closingQuestion": "Do the results say anything about observed cosmology?",
+   "triedOrSearched": "no; the abstract and Section 8 say so",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit checks raise SystemExit; three sabotaged copies exit 1 under -O (replay and CI)",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Programs check finite instances only",
+   "closingQuestion": "Do the programs prove the asymptotic statements?",
+   "triedOrSearched": "no: they test algebra, constants and indexing; the provenance section says the asymptotic statements rest on the proofs",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Four technique credits rest on publisher abstracts (Diaconis-Freedman, Stam, Steele, Ash-McDonald 2005)",
+   "closingQuestion": "Is any of them load-bearing beyond its abstract?",
+   "triedOrSearched": "no: each is cited only for what its publisher abstract states and the paper proves its own sampling lemmas",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "arXiv, Semantic Scholar citation lists, web search and the Evidence Press corpus searched; Google Scholar not searched",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review panel, Codex (gpt-6-astra) and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "one window theorem with an absolute constant",
+   "statements for realised posts",
+   "a lower bound for the window exponent",
+   "an unlabelled spiked witness",
+   "merge the companion draft's variation bound"
+  ],
+  "actions": [
+   "done: Theorem 4.6 with Lemmas 4.4 and 4.5",
+   "done: Corollary 5.1",
+   "attempted, not landed: open problem (1)",
+   "done: Remark 6.4 (16/75)",
+   "done: Lemma 4.4"
+  ]
+ }
+}

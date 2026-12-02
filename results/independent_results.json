@@ -1,0 +1,83 @@
+{
+  "binary_prefix_checks": {
+    "degenerate_conditionals_skipped": 5890,
+    "lower_bound_equalities": 3084,
+    "nondegenerate_covariance_cases": 40190,
+    "prefixes": 1024,
+    "recurrence_entries": 67584
+  },
+  "complex_lift": [
+    {
+      "closure_histories": 2,
+      "gaussian_rational_aggregation": "exact",
+      "microscopic_histories": 2,
+      "vertices": 2
+    },
+    {
+      "closure_histories": 7,
+      "gaussian_rational_aggregation": "exact",
+      "microscopic_histories": 8,
+      "vertices": 3
+    },
+    {
+      "closure_histories": 40,
+      "gaussian_rational_aggregation": "exact",
+      "microscopic_histories": 64,
+      "vertices": 4
+    },
+    {
+      "closure_histories": 357,
+      "gaussian_rational_aggregation": "exact",
+      "microscopic_histories": 1024,
+      "vertices": 5
+    }
+  ],
+  "finite_post_product": {
+    "histories": 1024,
+    "post_probabilities": [
+      "315/1024",
+      "21/128",
+      "9/64",
+      "21/128",
+      "315/1024"
+    ],
+    "vertices": 5
+  },
+  "originary_four_vertex_shape_probabilities": {
+    "1,1,1": {
+      "antichain": "1/21",
+      "chain": "8/21",
+      "one_relation": "2/7",
+      "two_maxima": "4/21",
+      "two_minima": "2/21"
+    },
+    "1,3,9": {
+      "antichain": "1/105",
+      "chain": "64/105",
+      "one_relation": "4/35",
+      "two_maxima": "16/105",
+      "two_minima": "4/35"
+    },
+    "2,1,11": {
+      "antichain": "1/25",
+      "chain": "9/20",
+      "one_relation": "9/50",
+      "two_maxima": "9/100",
+      "two_minima": "6/25"
+    },
+    "3,0,0": {
+      "antichain": "1/6",
+      "chain": "1/6",
+      "one_relation": "1/2",
+      "two_maxima": "1/6",
+      "two_minima": "0"
+    },
+    "7,19,63": {
+      "antichain": "49/4653",
+      "chain": "312/517",
+      "one_relation": "182/1551",
+      "two_maxima": "676/4653",
+      "two_minima": "574/4653"
+    }
+  }
+}

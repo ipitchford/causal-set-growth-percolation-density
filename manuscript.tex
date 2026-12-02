@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,graphicx,microtype,xcolor,booktabs,enumitem}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={How often does causal-set growth look like percolation after a cosmic bounce?},pdfauthor={Anonymous}}
+\geometry{left=27mm,right=27mm,top=24mm,bottom=25mm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\OP}{\operatorname{OP}}\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Ren}{\mathcal R}
+\newcommand{\dia}{\pi_\diamond}
+\setlength{\emergencystretch}{2em}
+\title{How often does causal-set growth look like percolation after a cosmic bounce?\\[5pt]
+\large A sharp answer to the density conjecture of Mart\'in, O'Connor, Rideout and Sorkin,\\ with observable exceptions and complex growth laws}
+\author{Anonymous}
+\date{December 2026\\[3pt] DOI \href{https://doi.org/10.5281/zenodo.24748076}{10.5281/zenodo.24748076}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the classical sequential growth models of causal-set theory, a universe that passes through a cosmic bottleneck (a \emph{post}) restarts with renormalised couplings. Mart\'in, O'Connor, Rideout and Sorkin showed in 2001 that the renormalised couplings need not converge, and conjectured that they nevertheless look like those of transitive percolation for all but a vanishing fraction of the possible numbers of ancestors of the post. We prove this conjecture in a sharp form: for every nonnegative coupling sequence with positive first coupling, at most $O(\log N)$ of the first $N$ ancestor counts fail any fixed finite ratio test, and a strictly positive coupling sequence attains this order. The proof combines a monotonicity lemma of Brightwell and Georgiou with an exact telescoping identity, read through a finite exchangeable law. We then compare entire finite growth histories with percolation: summed over the first $N$ ancestor counts, the total-variation error over the first $H$ births after the post is at most $27H^3[1+\log(N+H)]$, with a constant that does not depend on the couplings. Under a lower bound on coupling ratios, a positive fraction of any prescribed sequence of indices are realised as posts, and in one such model a four-element diamond between consecutive posts occurs with limiting frequency $15.44\%$ at specified exceptional posts, whereas no percolation law, or mixture of percolation laws, exceeds $8.192\%$. For complex (quantum) sequential growth with geometric coupling moduli we give a phase-energy condition under which the amplitudes extend to infinite histories even though the coupling phases wind indefinitely, prove that the whole future of a late post then approaches percolation in variation, and construct models in which interference cancels the amplitude of a unique origin at any prescribed birth after the first. All results concern specified mathematical models; their relation to observed cosmology is not addressed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+This section explains the problem, why it has been studied, what was already known, what this paper adds and how the paper is organised.
+
+\subsection{The problem}
+A \emph{causal set} is a locally finite partial order whose elements model the events of a discrete spacetime; $x\prec y$ means that $x$ can influence $y$. In the \emph{classical sequential growth} (CSG) models of Rideout and Sorkin \cite{RS}, elements are born one at a time. When $n$ elements already exist, the newborn chooses a subset $S$ of them with probability proportional to $t_{|S|}$ and is placed above $S$ and above everything below $S$. The \emph{couplings} $t_0=1,t_1,t_2,\ldots$ are nonnegative real numbers; they are the only free parameters of the model. The best-known example is \emph{transitive percolation}, $t_k=r^k$, in which each earlier element is chosen independently with probability $p=r/(1+r)$.
+
+A \emph{post} is an element comparable with every other element: everything born before it lies below it, and everything born after it lies above it. Posts model cosmic bounces, in which the universe contracts to a single event and re-expands \cite{Sorkin,MORS}. Mart\'in, O'Connor, Rideout and Sorkin (MORS) observed that once a post with $n$ ancestors has occurred, the growth of the new era is again a CSG model, with \emph{renormalised couplings}
+\begin{equation}
+ T_i(n)=\sum_{j=0}^{n}\binom nj t_{i+j}\qquad(i\ge1),\label{eq:T}
+\end{equation}
+that is, the $n$th iterate of the map $(\Ren t)_i=t_i+t_{i+1}$ \cite[Eqs.~(5)--(7)]{MORS}. Section~\ref{sec:model} recalls why. Percolation is a line of fixed points of $\Ren$ up to scale: $t_k=r^k$ gives $T_i(n)=r^i(1+r)^n$. MORS proved that the iterates converge to this line whenever $t_k^{1/k}$ has a finite limit, and constructed couplings for which the effective percolation parameter oscillates for ever \cite[Secs.~6--7]{MORS}. They then conjectured that the oscillations are rare. Write $r_i(n)=T_{i+1}(n)/T_i(n)$ for the raw ratios, and say that a real number exceeds $1/\varepsilon$ when it is ``within $\varepsilon$ of infinity''.
+
+\begin{conjecture}[MORS {\cite[Sec.~7]{MORS}}]\label{conj:MORS}
+Let $t_k\ge0$ with $t_1>0$. For every $\varepsilon>0$ and every $m$, the fraction of $n<N$ for which the $m$ ratios $r_1(n),\ldots,r_m(n)$ are all within $\varepsilon$ of each other, or all exceed $1/\varepsilon$, tends to one as $N\to\infty$.
+\end{conjecture}
+
+Percolation has all ratios equal, so the conjecture says that at almost every possible ancestor count the first few renormalised couplings are close to those of \emph{some} percolation law. It does not say that a particular percolation parameter is approached; MORS's own example shows that none need be.
+
+\subsection{Why it matters}
+In cyclic causal-set cosmologies the universe passes through infinitely many posts, and each era is governed by couplings renormalised by everything that came before \cite{Sorkin,MORS,DZ2017,DZ2023}. The hope expressed by MORS and repeated in later surveys \cite{Surya,DowkerICTS} is that this cosmic renormalisation drives the dynamics towards the one-parameter percolation family, so that late eras look generic whatever the initial couplings were. Surya's review records the rarity of departures from percolation as a conjecture \cite[Sec.~6.1]{Surya}, and Dowker's 2025 lectures list the study of such self-tuning dynamics as an open problem \cite[slides~9--10]{DowkerICTS}. The question is also a clean problem about a positive linear iteration on sequences whose orbits need not converge.
+
+\subsection{What was known}
+Besides the results of MORS just described, Ash and McDonald characterised the coupling sequences that admit arbitrarily long renormalisation \emph{prehistories} as moment sequences \cite{AM}; that is a statement about backward iterates, whereas the conjecture concerns all forward orbits. Brightwell and Georgiou proved that in any CSG model the expected number of elements chosen by a newborn is nondecreasing in its birth index \cite[Lemma~5.1]{BG}; applied to shifted couplings this gives one of the two inequalities used below. Their continuum limits show that CSG models are far from Minkowski space in dimension two or more \cite{BG}, a reminder that CSG is a precursor model. For posts, Alon, Bollobás, Brightwell and Janson computed the density of posts in the random graph order on $\mathbb Z$ \cite{ABBJ}; Bombelli, Seggev and Watson gave finite-index post probabilities \cite{BSW}; Ash and McDonald proved that posts occur infinitely often for a class of growth laws \cite{AMposts}; and Brightwell and \L{}uczak discussed which CSG models have infinitely many posts, describing a conjectured threshold \cite[Sec.~3]{BL}. Complex (quantum) sequential growth replaces the couplings by complex amplitudes. Surya and Zalel gave a sufficient condition for the resulting amplitudes to extend to infinite histories and explicit extendible families whose phases are eventually constant \cite{SZ}; Dowker, Johnston and Surya showed that complex percolation, whose phases wind at a constant rate, does not extend \cite{DJS}. We found no proof of Conjecture~\ref{conj:MORS} or of a rate for it in the literature citing these works (the search is described in the closing section on provenance).
+
+\subsection{What is new}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \textbf{The conjecture, with the sharp rate} (Theorem~\ref{thm:main}). For every admissible input and every fixed test, at most $O(\log N)$ of the ancestor counts $n<N$ fail the test of Conjecture~\ref{conj:MORS}. A strictly positive input attains this order (Theorem~\ref{thm:sharp}).
+\item \textbf{Whole histories, uniformly in the couplings} (Theorem~\ref{thm:window}). The law of the first $H$ births after a post with $n$ ancestors is compared with originary percolation at a parameter $h_1(n)$ read off from the couplings; the errors summed over $n<N$ are at most $27H^3[1+\log(N+H)]$ for \emph{every} admissible input. In particular the mean error over $n<N$ vanishes when $H=o((N/\log N)^{1/3})$.
+\item \textbf{Realised posts} (Proposition~\ref{prop:sample}, Corollary~\ref{cor:anyposts}). Under a lower bound on coupling ratios, a positive fraction of any prescribed sequence of indices are posts almost surely; and in any realisation whatever, at most $27H^3[1+\log(N+H)]/\eta$ of the posts with fewer than $N$ ancestors have a history law at distance more than $\eta$ from percolation.
+\item \textbf{An observable exception} (Section~\ref{sec:sharp}). In a strictly positive model, the fraction of specified realised posts followed by a four-element diamond whose top is the next post converges almost surely to $15.44\%$, while every percolation law, and every mixture of them, gives at most $8.192\%$. Other strictly positive models push this frequency arbitrarily close to the universal ceiling $1/2$.
+\item \textbf{Complex growth} (Section~\ref{sec:complex}). For couplings with geometric moduli and nonzero normalisers, a finite phase-energy condition implies extension of the amplitudes to infinite histories, absolute continuity with respect to percolation and convergence of the renormalised coordinates; it admits phases that wind indefinitely. The amplitude law of the whole future of a late post approaches originary percolation in variation. A model with all couplings nonzero gives zero amplitude to a unique origin through cancellation at any prescribed birth $d\ge2$, confirming by construction an expectation of Surya and Zalel \cite{SZ}.
+\end{enumerate}
+A supplementary note (Supplement~S1) gives an explicit model with infinitely many posts of vanishing density whose effective percolation parameter decreases to zero.
+
+\subsection{The idea of the proof}
+Fix $i$ and give each binary string of length $L$ weight $t_{i+K}$, where $K$ is its number of ones. This defines an exchangeable law of $L$ bits. Summing over all but the first two bits shows that the renormalised couplings are conditional probabilities of these two bits (Lemma~\ref{lem:exch}). The covariance of the two bits is then the difference between neighbouring coordinates, so nonnegativity of a variance bounds that difference from below; this lower bound is equivalent to the Brightwell--Georgiou lemma. Total probability turns the same difference into an exact increment of $\log h_i$, where $h_i\in[0,1]$ is a compactified ratio. Since $\log h_i\le0$, the increments of $\log h_i$ have bounded total upward drift beyond the decreases, and the decreases are themselves bounded by a harmonic series; summing gives a logarithmic budget for the total spatial difference. The window theorem uses the same exchangeable law with one element marked, together with two estimates for sampling from a finite population.
+
+\subsection{Roadmap and notation}
+Section~\ref{sec:model} derives the effective law after a post and the exchangeable representation. Section~\ref{sec:count} proves the conjecture. Section~\ref{sec:histories} compares whole finite histories with percolation. Section~\ref{sec:posts} passes from ancestor counts to realised posts. Section~\ref{sec:sharp} constructs the sharp and observable exceptions. Section~\ref{sec:complex} treats complex amplitudes. Section~\ref{sec:conclusions} states the scope and open problems. Table~\ref{tab:notation} lists the main notation.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning\\\midrule
+$t_k$ & couplings ($t_k\ge0$, $t_0=1$, $t_1>0$)\\
+$T_i(n)$ & renormalised couplings after a post with $n$ ancestors, \eqref{eq:T}\\
+$r_i(n)$, $h_i(n)$ & raw ratio $T_{i+1}(n)/T_i(n)$ and compact ratio $T_{i+1}(n)/T_i(n+1)=r_i/(1+r_i)$\\
+$\Delta_i(n)$ & spatial difference $h_{i+1}(n)-h_i(n)$\\
+$w_m(n)$ & spread $\max_{i\le m}h_i(n)-\min_{i\le m}h_i(n)$\\
+$\OP(p)$ & originary percolation with parameter $p$ (Section~\ref{sec:model})\\
+$P_{n,H}$, $Q_{p,H}$ & laws of the first $H$ births after a post: effective, and $\OP(p)$\\
+$\TV$ & total-variation distance $\sup_A|P(A)-Q(A)|$\\
+$V_L$ & variation $\sum_{k<L}|h_1(k+1)-h_1(k)|$\\
+$\dia(x,y)$ & probability of a four-element diamond, \eqref{eq:diamond}\\\bottomrule
+\end{tabular}
+\caption{Main notation.}\label{tab:notation}
+\end{table}
+
+\section{The effective law after a post}\label{sec:model}
+This section derives the renormalised growth law after a post, defines the compact ratios used throughout, and proves the exchangeable representation on which every later argument rests.
+
+\paragraph{Standing assumptions.} Throughout Sections~\ref{sec:model}--\ref{sec:sharp} the couplings satisfy $t_k\ge0$ for all $k$, $t_0=1$ and $t_1>0$; we call such a sequence an \emph{admissible input}. The value of $t_0$ plays no role after a post. A common positive factor in the $t_k$ with $k\ge1$ changes nothing after a post, and the condition $t_1>0$ is MORS's normalisation; if $t_1=0$ but the support is unbounded, it holds after finitely many applications of $\Ren$ \cite{MORS}.
+
+\paragraph{Derivation of \eqref{eq:T}.} Suppose the element born with $n$ ancestors is a post. Every later element must lie above it, which happens exactly when the newborn's chosen subset contains at least one element of the new era (the post or a later element); choices of elements born before the post are then free. At each birth the selections at earlier births have already fixed the current order, and the requirement concerns only the current selection; since subset choices at distinct births are independent, conditioning the next $H$ births on reaching the post (an event of positive probability, because $t_1>0$) amounts to conditioning each birth separately. We take this finite-horizon conditioning as the definition of the effective law; when the infinite event that the element is a post has positive probability, ordinary conditioning on it gives the same law. Summing over the free choices among the $n$ older elements, a specified nonempty subset of size $k$ of the new era receives weight $T_k(n)$ in \eqref{eq:T}. This is the post transition rule of MORS \cite[Eq.~(7)]{MORS}. The effective rule is defined for every integer $n$, whether or not a given realisation has a post with $n$ ancestors; one long era can advance the ancestor count by many units, and Section~\ref{sec:posts} discusses which $n$ are realised.
+
+\paragraph{Originary percolation.} If $t_k=r^k$, the subset weights after a post are those of choosing each element of the era independently with probability $p=r/(1+r)$, conditioned on choosing at least one. We write $\OP(p)$ for the resulting law of the new era, started from the post as its only element. At $p=0$ the newborn chooses a single uniformly random element (the limit of the conditioned law), giving a random tree with its transitive relations; at $p=1$ it chooses everything, giving a chain. For a post with $n$ ancestors, $P_{n,H}$ denotes the law of the order formed by the post and the next $H$ births under the effective couplings $T_k(n)$, and $Q_{p,H}$ the same under $\OP(p)$. Forgetting labels or passing to the transitive closure cannot increase a total-variation distance between such laws.
+
+\paragraph{Compact ratios.} Since $T_i(n+1)=T_i(n)+T_{i+1}(n)$,
+\begin{equation}
+ h_i(n)=\frac{T_{i+1}(n)}{T_i(n+1)}=\frac{r_i(n)}{1+r_i(n)}\in[0,1],
+\end{equation}
+whenever $T_i(n+1)>0$. For percolation, $h_i(n)=p$ for every $i$ and $n$, so $h_i(n)$ is the inclusion probability that $r_i(n)$ would represent in a percolation law. The first coordinate is always defined, because $T_1(n+1)\ge t_1>0$. For unbounded support every coordinate in a fixed range is defined and positive for all large $n$. If the support ends at $d$ (that is, $t_d>0$ and $t_k=0$ for $k>d$), internal zeros do not matter: $T_i(n)\sim t_dn^{d-i}/(d-i)!$ for $i\le d$, so $r_i(n)\sim(d-i)/n$ for $i<d$, $r_d(n)=0$ eventually, and the ratios beyond $d$ are $0/0$. Those undefined ratios affect no transition; one may omit them, as MORS do for finite support, or set them to zero, which gives the tree limit.
+
+\begin{lemma}[Exchangeable representation]\label{lem:exch}
+Fix $i\ge1$ and $n\ge0$ with $T_i(n+2)>0$. Give each binary string of length $L=n+2$ the weight $t_{i+K}$, where $K$ is its number of ones, and normalise. Let $X,Y$ be its first two bits and $p=\PP(X=1)$. Then
+\begin{equation}
+ p=h_i(n+1),\qquad \PP(Y=1\mid X=0)=h_i(n),\qquad \PP(Y=1\mid X=1)=h_{i+1}(n),\label{eq:bits}
+\end{equation}
+whenever the conditioning events have positive probability. Suppose now that $0<p<1$, so that both conditional probabilities, and hence $h_i(n)$ and $h_{i+1}(n)$, are defined, and write $\Delta_i(n)=h_{i+1}(n)-h_i(n)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Cov(X,Y)=p(1-p)\Delta_i(n)$ and $\Delta_i(n)\ge-1/(n+1)$;
+\item $h_i(n)=h_i(n+1)\bigl(1-\Delta_i(n)\bigr)$, so that, when $h_i(n)>0$,
+\begin{equation}
+ \log h_i(n+1)-\log h_i(n)=-\log\bigl(1-\Delta_i(n)\bigr)\ \ge\ \Delta_i(n).\label{eq:tel}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Summing the weights over the last $n+1$ bits, the event $\{X=1\}$ has weight $T_{i+1}(n+1)$ and the total is $T_i(n+2)$, so $p=h_i(n+1)$. Summing over the last $n$ bits, the patterns $(X,Y)=(0,0),(0,1),(1,0),(1,1)$ have weights $T_i(n),T_{i+1}(n),T_{i+1}(n),T_{i+2}(n)$, which gives the two conditional probabilities. Then $\Cov(X,Y)=p(1-p)[\PP(Y=1\mid X=1)-\PP(Y=1\mid X=0)]$. For (a), the sum $S$ of all $L$ bits has $0\le\Var S=Lp(1-p)+L(L-1)\Cov(X,Y)$ by exchangeability, so $\Delta_i(n)\ge-1/(L-1)$. For (b), total probability gives $h_i(n+1)=p=(1-p)h_i(n)+p\,h_{i+1}(n)$, which rearranges to $h_i(n)=h_i(n+1)(1-\Delta_i(n))$; the inequality is $-\log(1-x)\ge x$.
+\end{proof}
+
+\begin{remark}\label{rem:BG}
+By \eqref{eq:bits}, inequality (a) is equivalent to $(n+2)h_i(n+1)\ge(n+1)h_i(n)$, that is, to the statement that $(n+1)h_i(n)$, the mean number of ones under the analogous law on $n+1$ bits, is nondecreasing in $n$. For the shifted couplings $(t_{i+k})_{k\ge0}$ this is Lemma~5.1 of Brightwell and Georgiou \cite{BG} (their ``increasing'' means nondecreasing). Their reweighting argument needs only that the total weights are positive, so it covers the endpoint cases $p\in\{0,1\}$ as well. In particular, for $i=1$ the inequality $(n+2)h_1(n+1)\ge(n+1)h_1(n)$ holds for every $n\ge0$, because $T_1(n+1)\ge t_1>0$ for all $n$. The new ingredient in the next section is the identity (b), which converts the same difference into a telescoping increment.
+\end{remark}
+
+\section{A logarithmic bound on exceptional ancestor counts}\label{sec:count}
+This section proves Conjecture~\ref{conj:MORS} in a quantitative form: the total spread of the first $m$ compact ratios over $n<N$ grows only logarithmically.
+
+\begin{theorem}[Exceptional count]\label{thm:main}
+For every admissible input and every fixed $m$, there is $b$ such that all $h_i(n)$ with $i\le m$ and $n\ge b$ are defined (with the finite-support convention of Section~\ref{sec:model}), and
+\begin{equation}
+ \sum_{n=b}^{N-1}w_m(n)\ \le\ \sum_{i<m}\Bigl(-\log h_i(b)+2\sum_{n=b}^{N-1}\frac1{n+1}\Bigr)=O_{t,m}(\log N)\label{eq:budget}
+\end{equation}
+when the support is unbounded, while $w_m(n)=O_{t,m}(1/n)$ when it is bounded. Consequently, for every $\varepsilon>0$, at most $O_{t,m,\varepsilon}(\log(2+N))$ indices $n<N$ fail the test of Conjecture~\ref{conj:MORS}, and Conjecture~\ref{conj:MORS} holds.
+\end{theorem}
+
+\begin{proof}
+\emph{Unbounded support.} Choose $b$ so that $h_i(n)>0$ for $i\le m$ and $n\ge b$. Fix $i<m$. By \eqref{eq:tel} and $h_i(N)\le1$,
+\[
+ \sum_{n=b}^{N-1}\Delta_i(n)\le\log h_i(N)-\log h_i(b)\le-\log h_i(b).
+\]
+Write $x_\pm=\max(\pm x,0)$. Since $|x|=x+2x_-$ and $\Delta_i(n)_-\le1/(n+1)$ by Lemma~\ref{lem:exch}(a), $\sum_{n=b}^{N-1}|\Delta_i(n)|\le-\log h_i(b)+2\sum_{n=b}^{N-1}1/(n+1)$. As $w_m(n)\le\sum_{i<m}|\Delta_i(n)|$, this proves \eqref{eq:budget}.
+
+\emph{Bounded support.} By the asymptotics in Section~\ref{sec:model}, every defined $h_i(n)$ with $i\le m$ is $O_{t,m}(1/n)$, and so are the zero-completed coordinates; hence $w_m(n)=O_{t,m}(1/n)$ and $\sum_{n<N}w_m(n)=O_{t,m}(\log N)$.
+
+\emph{Return to raw ratios.} Put $\alpha=(1+\varepsilon)^{-1}$ and choose $\delta>0$ with $\delta<(1-\alpha)/2$ and $4\delta/(1-\alpha)^2<\varepsilon$. Suppose $w_m(n)<\delta$. If $\min_{i\le m}h_i(n)>\alpha$, every raw ratio $r_i=h_i/(1-h_i)$ exceeds $1/\varepsilon$. Otherwise all $h_i(n)<\alpha+\delta<(1+\alpha)/2$; on $[0,(1+\alpha)/2]$ the derivative of $h\mapsto h/(1-h)$ is at most $4/(1-\alpha)^2$, so the raw ratios lie within $4\delta/(1-\alpha)^2<\varepsilon$ of each other. Hence every failing index $n\ge b$ has $w_m(n)\ge\delta$, and there are at most $b+\delta^{-1}\sum_{n=b}^{N-1}w_m(n)$ failing indices below $N$.
+\end{proof}
+
+The constant in \eqref{eq:budget} depends on the input through $b$ and $-\log h_i(b)$: an unusually small coordinate can delay the approach. Theorem~\ref{thm:sharp} below shows that the order $\log N$ cannot be improved.
+
+\section{Whole finite histories}\label{sec:histories}
+This section turns the ratio count into total-variation bounds for the law of entire finite growth histories, first for a fixed number of births and then for a number $H$ of births that grows with $N$, with a constant that does not depend on the couplings.
+
+\subsection{Two sampling lemmas}
+Both lemmas are finite-population estimates of a classical type. Stam \cite{Stam} bounds the distance between sampling with and without replacement, and Diaconis and Freedman \cite{DF} use such a bound to show that the first $k$ of $n$ exchangeable variables with $c$ possible values are within $2ck/n$ of a mixture of independent sequences. We give the binary arguments with explicit constants that remain valid near the parameters $0$ and $1$.
+
+\begin{lemma}[Sampling without replacement]\label{lem:samp}
+Let $l\le L$ bits be drawn without replacement from a population of $L$ bits of which a fraction $y$ are ones. Their law is within total variation $2l/L$ of $l$ independent Bernoulli$(y)$ bits.
+\end{lemma}
+\begin{proof}
+At $y\in\{0,1\}$ the laws coincide, and for $l>L/2$ the bound exceeds one. Let $0<y<1$ and $l\le L/2$. After $j$ draws with $S_j$ ones, the next draw is a one with probability $(Ly-S_j)/(L-j)$. The binary relative entropy satisfies $\mathrm{KL}(a\,\|\,y)\le(a-y)^2/[y(1-y)]$, and $\Var(S_j)=jy(1-y)(L-j)/(L-1)$. By the chain rule the relative entropy of the sample law with respect to the product law is at most $\sum_{j<l}j/[(L-1)(L-j)]\le l^2/[L(L-1)]$, and Pinsker's inequality gives a distance at most $l/\sqrt{2L(L-1)}\le 2l/L$.
+\end{proof}
+
+\begin{lemma}[Mixtures of independent bits]\label{lem:mix}
+Let $F(y)$ denote the law of $l$ independent Bernoulli$(y)$ bits and let $Y\in[0,1]$ be random with $\E Y=v$. Then
+\[
+ \TV\bigl(\E F(Y),F(v)\bigr)\le\min\Bigl\{\,l(l-1)\Var(Y),\ \frac{l\Var(Y)}{v(1-v)}\Bigr\},
+\]
+where the second term is read as zero when $v\in\{0,1\}$ (then $Y=v$ almost surely).
+\end{lemma}
+\begin{proof}
+Both bounds come from Taylor's theorem with integral remainder about $v$, after which taking expectations removes the linear term. For the first, the second derivative of $y\mapsto F(y)=\nu_y^{\otimes l}$, $\nu_y=(1-y,y)$, is a sum over ordered pairs of distinct positions of products in which two factors are $\nu'_y=(-1,1)$, of $\ell^1$ norm $2$, and the rest are probability vectors; hence $\|F''(y)\|_1\le4l(l-1)$, the remainder has $\ell^1$ norm at most $2l(l-1)(Y-v)^2$, and halving converts to total variation. For the second, let $0<y<1$. Under $F(y)$ the expected squared score and the expected negative second derivative of the log likelihood both equal $l/[y(1-y)]$, so $\|F''(y)\|_1\le2l/[y(1-y)]$. For $y<v$ the remainder therefore has $\ell^1$ norm at most $2l\int_y^v(s-y)/[s(1-s)]\,ds\le2l(v-y)^2/[v(1-v)]$, using $s\ge v(s-y)/(v-y)$ and $1-s\ge1-v$ on $[y,v]$; the case $y>v$ follows by reflection, and the endpoints $y\in\{0,1\}$ by continuity. Halving gives the bound.
+\end{proof}
+
+\subsection{A fixed window}
+\begin{proposition}[Fixed window]\label{prop:fixed}
+For $H\ge2$ and every $n$ at which $h_1(n),\ldots,h_{H-1}(n)$ are defined (with the finite-support convention),
+\[
+ \TV\bigl(P_{n,H},Q_{h_1(n),H}\bigr)\le\tfrac12H(H+1)\,w_{H-1}(n).
+\]
+Consequently, for each fixed $H$ and $\eta>0$, only $O_{t,H,\eta}(\log(2+N))$ indices $n<N$ have distance exceeding $\eta$.
+\end{proposition}
+\begin{proof}
+At a birth with $d\le H$ earlier elements in the era, the size $K$ of the chosen nonempty subset has weights $\binom dkT_k(n)$, $1\le k\le d$, and given $K$ the subset is uniform. If the compact ratios $h_1(n),\ldots,h_{d-1}(n)$ lie in an interval $[a,c]$, then dividing by binomial masses shows that this size law is sandwiched in likelihood-ratio order between the size laws of $\OP(a)$ and $\OP(c)$ at this birth, and a monotone likelihood ratio gives stochastic order. Couple all four size laws (the two extremes, the effective law and the law of $\OP(h_1(n))$) by a common uniform quantile, and the subsets by taking the first $K$ elements of a common random permutation. The sizes disagree with probability at most the difference of the two extreme means, which are values of $m_d(p)=dp/[1-(1-p)^d]$. Since $m_d$ is increasing and $m_d(p)-dp=dq^d/(1+q+\cdots+q^{d-1})$, $q=1-p$, is decreasing, $m_d(c)-m_d(a)\le d(c-a)\le d\,w_{H-1}(n)$. The first birth is deterministic. Coupling birth by birth until the first disagreement and summing over $d\le H$ gives the bound; the second statement follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+The factor $\frac12H(H+1)$ in Proposition~\ref{prop:fixed} is universal, but the resulting count of exceptional indices depends on the couplings throughout the prefix of length $H$ (through Theorem~\ref{thm:main}), so it gives no rate when $H$ grows with $N$. The next theorem uses only the first coordinate $h_1$, whose variation is controlled uniformly.
+
+\subsection{Growing windows with a coupling-uniform constant}
+\begin{lemma}[Variation of the first coordinate]\label{lem:var}
+For every admissible input and every $L\ge1$,
+\[
+ V_L=\sum_{k=0}^{L-1}\bigl|h_1(k+1)-h_1(k)\bigr|\ \le\ 1+2\log(L+1).
+\]
+\end{lemma}
+\begin{proof}
+By Remark~\ref{rem:BG}, $(k+2)h_1(k+1)\ge(k+1)h_1(k)$ for all $k\ge0$, so every decrease satisfies $h_1(k)-h_1(k+1)\le h_1(k)/(k+2)\le1/(k+2)$. The total increase is at most $h_1(L)-h_1(0)\le1$ plus the total decrease, and the total decrease is at most $\sum_{k<L}1/(k+2)\le\log(L+1)$.
+\end{proof}
+
+\begin{lemma}[One birth]\label{lem:onebirth}
+Consider a birth with $d\ge3$ earlier elements in the era of a post with $n$ ancestors, and put $L=n+d-1$. The total-variation distance between the effective subset law and the subset law of $\OP(h_1(n))$ at this birth is at most
+\[
+ \frac{12d^2}{L}+4d^2\bigl|h_1(L-1)-h_1(L-2)\bigr|+d\sum_{k=n}^{n+d-3}\bigl|h_1(k+1)-h_1(k)\bigr| .
+\]
+For $d\le2$ the two subset laws coincide.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: marking.} Bias the effective subset law by the size of the subset and mark a uniformly chosen member. The mark is then uniform over the $d$ elements and independent of the remaining $l=d-1$ inclusion bits, and a pattern of these bits with $k$ ones has weight $T_{1+k}(n)$. Summing over $n$ further bits, this is the marginal on $l$ bits of the exchangeable law on $L=n+l$ bits with weight $t_{1+S}$, $S$ the number of ones. The same marking applied to $\OP(v)$ leaves the other $l$ bits independent Bernoulli$(v)$; this removes the singular conditioning on a nonempty subset. Write $Y=S/L$; by Lemma~\ref{lem:exch}, $v:=\E Y=h_1(L-1)$.
+
+\emph{Step 2: the marked laws.} Given $S$, the $l$ bits are a sample without replacement, so by Lemmas~\ref{lem:samp} and~\ref{lem:mix} the marked effective law is within $2l/L+X$ of the marked law of $\OP(v)$, where $X$ is the minimum in Lemma~\ref{lem:mix}. Let $X_1,X_2$ be two of the $L$ bits. The all-zero string has weight $t_1>0$, so $\PP(X_1=0)=1-v>0$, and by \eqref{eq:bits} with $i=1$ and $n$ replaced by $L-2$, $\PP(X_1=0,X_2=1)=(1-v)h_1(L-2)$. Hence $\Cov(X_1,X_2)=v-(1-v)h_1(L-2)-v^2=(1-v)(v-h_1(L-2))$ and, by exchangeability,
+\[
+ \Var(Y)=\frac{v(1-v)}{L}+\Bigl(1-\frac1L\Bigr)(1-v)\bigl(v-h_1(L-2)\bigr).
+\] Put $\delta_+=(v-h_1(L-2))_+$.
+
+\emph{Step 3: removing the mark.} The original laws are recovered by reweighting with $g=1/K\in[1/d,1]$ and normalising. For probability measures $\mu,\nu$ and $0\le f\le g$, $|\mu(f)/\mu(g)-\nu(f)/\nu(g)|\le(|\mu(f)-\nu(f)|+|\mu(g)-\nu(g)|)/\nu(g)$, so the distance after reweighting is at most $2/\nu(g)$ times the distance before, where $\nu$ is the marked law of $\OP(v)$. There $K=1+\mathrm{Bin}(l,v)$, and Jensen's inequality gives $\nu(1/K)\ge1/\E K=1/(1+(d-1)v)\ge1/(1+dv)$, including at $v=0$. The factor is therefore at most $2(1+dv)$.
+
+\emph{Step 4: the two regimes.} If $dv\le1$, use the first term of Lemma~\ref{lem:mix}: $X\le l^2(v/L+\delta_+)\le d/L+d^2\delta_+$, and the factor is at most $4$, giving at most $4(2d/L+d/L+d^2\delta_+)\le12d/L+4d^2\delta_+$. If $dv>1$, use the second term: $X\le l/L+l\delta_+/v$, and the factor is at most $4dv$, giving at most $4dv(3l/L+l\delta_+/v)\le12d^2/L+4d^2\delta_+$.
+
+\emph{Step 5: the parameter.} The coupling in the proof of Proposition~\ref{prop:fixed} changes the parameter of $\OP$ at this birth from $v=h_1(n+d-2)$ to $h_1(n)$ at cost at most $d|v-h_1(n)|\le d\sum_{k=n}^{n+d-3}|h_1(k+1)-h_1(k)|$.
+
+For $d=1$ there is one choice. For $d=2$ the single unmarked bit is Bernoulli$(h_1(n))$ exactly, since then $L=n+1$, so both laws agree.
+\end{proof}
+
+\begin{theorem}[Growing windows]\label{thm:window}
+For every admissible input, all $N\ge1$ and all $H\ge2$,
+\begin{equation}
+ \sum_{n<N}\TV\bigl(P_{n,H},Q_{h_1(n),H}\bigr)\ \le\ 27\,H^3\bigl[1+\log(N+H)\bigr].\label{eq:growing}
+\end{equation}
+In particular, if $n$ is chosen uniformly below $N$ and $H=o((N/\log N)^{1/3})$, the mean distance tends to zero, whatever the couplings.
+\end{theorem}
+\begin{proof}
+At each birth the effective subset law does not depend on the order already built, so coupling the two processes birth by birth until their first disagreement shows that $\TV(P_{n,H},Q_{h_1(n),H})$ is at most the sum over $d=1,\ldots,H$ of the one-birth distances of Lemma~\ref{lem:onebirth}. Fix $d\ge3$ and sum over $n<N$. First, $\sum_{n<N}1/(n+d-1)\le1+\log(N+H)$. Second, the increments $h_1(L-1)-h_1(L-2)$ are distinct for distinct $n$, so their sum is at most $V_{N+H}$. Third, each increment $|h_1(k+1)-h_1(k)|$ appears for at most $d-2$ values of $n$, so the last term sums to at most $d(d-2)V_{N+H}$. By Lemma~\ref{lem:var} and $N+H\ge3$, $V_{N+H}\le1+2\log(N+H+1)\le3[1+\log(N+H)]$. The sum for fixed $d$ is therefore at most $(12+12+3)d^2[1+\log(N+H)]$, and $\sum_{d=3}^{H}d^2\le H^3$.
+\end{proof}
+
+\begin{remark}\label{rem:window}
+(1) Theorem~\ref{thm:window} is the only bound on summed history errors in this paper whose constant is independent of the couplings: no condition on zeros, finite support or small couplings is needed beyond $t_1>0$. It compares $P_{n,H}$ with percolation at the parameter $h_1(n)$, which may drift with $n$. (2) A direct substitution of Lemma~\ref{lem:var} into Theorem~\ref{thm:main} is not possible: for $t_1=1$, $t_k=\epsilon$ ($k\ge2$) and $\epsilon=2^{-2N}$, the spatial differences $\Delta_1(n)$ sum to about $N/2$ over $n<N$ while $V_N\le2^{-N}$. The window bound avoids spatial differences by working with the first coordinate only. (3) The exponent $3$ is sufficient; we do not know the optimal exponent. The sharp example of Section~\ref{sec:sharp} shows only that the sum in \eqref{eq:growing} can grow like $\log N$ at fixed $H$.
+\end{remark}
+
+\section{Which ancestor counts occur as posts?}\label{sec:posts}
+This section passes from statements about all integers $n$ to statements about the posts that a growing causal set actually contains. A density statement over integers need not describe a sparse random set of posts, so an additional argument is needed.
+
+\begin{corollary}[Any realisation]\label{cor:anyposts}
+Fix an admissible input, a realisation of the growth process, $H\ge2$ and $\eta>0$. Among the posts of that realisation with fewer than $N$ ancestors, at most $27H^3[1+\log(N+H)]/\eta$ have $\TV(P_{n,H},Q_{h_1(n),H})>\eta$, where $n$ is the number of ancestors of the post. Similarly, for fixed $m$ and $\varepsilon$, at most $O_{t,m,\varepsilon}(\log N)$ of them fail the test of Conjecture~\ref{conj:MORS}. Hence, whenever the number $\Pi(N)$ of posts with fewer than $N$ ancestors satisfies $\Pi(N)/\log N\to\infty$, the fraction of those posts that are exceptional for any fixed test tends to zero.
+\end{corollary}
+\begin{proof}
+Distinct posts have distinct numbers of ancestors, so the exceptional posts inject into the exceptional indices counted in Theorems~\ref{thm:main} and~\ref{thm:window}.
+\end{proof}
+
+Here ``exceptional post'' refers to its ancestor count: the effective law associated with that ancestor count is far from percolation. Whether the realised future then looks exceptional is a separate, random question, addressed for one observable in Section~\ref{sec:sharp}. The growth condition on $\Pi(N)$ holds when posts have positive lower density along the integers, which the next proposition establishes under a lower ratio bound, and it also holds in the slowly cooling model of Supplement~S1, where posts have density zero but $\Pi(N)\ge cN/[(\log N)^{1+\pi^2/3}\log\log N]$ almost surely.
+
+\begin{proposition}[Sampling at actual posts]\label{prop:sample}
+Consider the original, unconditioned growth law with $t_0=1$ and $t_{k+1}\ge a\,t_k$ for every $k\ge0$, for some $a>0$. Put $\beta=a/(1+a)$ and $\gamma(\beta)=\prod_{j\ge1}(1-(1-\beta)^j)^2>0$. For any fixed deterministic increasing sequence of indices, the fraction of its first $J$ members that are posts has almost sure lower limit at least $\gamma(\beta)$ as $J\to\infty$.
+\end{proposition}
+\begin{proof}
+\emph{Domination.} At the birth with $d$ earlier elements, the likelihood ratio of the size of the chosen subset to a Binomial$(d,\beta)$ variable is proportional to $t_k/a^k$, a nondecreasing sequence. A common quantile for the sizes and a common random permutation therefore give a Bernoulli$(\beta)$ subset contained in the chosen subset. Doing this independently at every birth embeds a random graph order with independent edges of probability $\beta$ (directed from lower to higher labels) in the actual order. Adding relations preserves posts, so every post of the reference order is a post of the actual order.
+
+\emph{Reference posts.} Vertex $0$ of the reference order lies below every later vertex exactly when, for each $j\ge1$, vertex $j$ receives an edge from some vertex in $[0,j)$; by induction and independence this has probability $\prod_{j\ge1}(1-(1-\beta)^j)$. Extending the edge array to all of $\mathbb Z$ and using the mirror event in the past gives the post density $\gamma(\beta)$ of the random graph order on $\mathbb Z$, computed by Alon, Bollobás, Brightwell and Janson \cite[Lemma~3.1]{ABBJ} (see also \cite{BSW,FK}). Restriction to the nonnegative labels preserves each such post.
+
+\emph{Frequency along a sequence.} Truncate the two-sided post test at a vertex to a window of radius $s$. A missed violation requires a run of absent edges of length greater than $s$ on one side, which has probability at most $2\sum_{j>s}(1-\beta)^j$. For vertices at distance $k$, the tests with $s=\lfloor k/3\rfloor$ use disjoint sets of edges, so the covariance of the true post indicators is at most $C_\beta(1-\beta)^{\lfloor k/3\rfloor}$ in absolute value. This is summable in $k$, so along any fixed increasing sequence the variance of the number of posts among the first $J$ members is $O_\beta(J)$. Chebyshev's inequality and the Borel--Cantelli lemma along $J=j^2$, followed by monotone interpolation between squares, give the asserted lower limit for the reference posts, and domination transfers it.
+\end{proof}
+
+The probability-one statement holds for each predetermined sequence separately. By Corollary~\ref{cor:anyposts}, in these models the fraction of realised posts that are exceptional for a fixed test is $O(\log N/N)$ almost surely. Brightwell has announced a sharper criterion for infinitely many posts in terms of the mean fraction of elements chosen \cite[slide~8]{DowkerICTS}, \cite[Sec.~3]{BL}; Proposition~\ref{prop:sample} uses a stronger hypothesis but gives positive frequency along every prescribed sequence, which Section~\ref{sec:sharp} needs.
+
+\section{Sharp exceptions visible in the order}\label{sec:sharp}
+This section shows that Theorem~\ref{thm:main} cannot be improved, and that the exceptions it allows can be seen in a completed causal set: we construct strictly positive couplings for which a simple four-element pattern between consecutive posts occurs at a frequency no percolation law can produce.
+
+\subsection{A strictly positive sharp example}
+MORS illustrated oscillation with couplings supported on powers of two \cite[Sec.~7]{MORS}. We separate the powers further, to create exceptions, and then smooth the input so that all couplings are positive and satisfy the lower ratio bound of Proposition~\ref{prop:sample}.
+
+Fix an integer $b\ge2$. Let $\sigma_k=1$ when $k=0$ or $k=b^j$ for some $j\ge0$, and $\sigma_k=0$ otherwise, and set
+\begin{equation}
+ t_k=\sum_{l=0}^k\binom kl2^l\sigma_l.\label{eq:noise}
+\end{equation}
+Then $t_0=1$, all $t_k\ge1$, and $t_{k+1}\ge t_k$ by Pascal's rule, so Proposition~\ref{prop:sample} applies with $a=1$, $\beta=1/2$.
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+For the input \eqref{eq:noise} with $b=2$ and $n=3\cdot2^j-3$,
+\begin{equation}
+ r_1(n)\to\frac{19}7,\qquad r_2(n)\to\frac{63}{19},\qquad h_2(n)-h_1(n)\to\frac{20}{533}>0\qquad(j\to\infty).\label{eq:dyad}
+\end{equation}
+Hence, for every tolerance $\varepsilon$ small enough, the test of Conjecture~\ref{conj:MORS} with $m=2$ fails at all but finitely many of the $\log_2N+O(1)$ indices $n=3\cdot2^j-3<N$, and the order in Theorem~\ref{thm:main} is attained.
+\end{theorem}
+\begin{proof}
+Put $K=b^j$, $\Lambda=(b+1)K$ and $n=\Lambda-3$. Give a binary string $Y$ of length $\Lambda$ weight $\sigma_{|Y|}$, then form $X$ by keeping every one of $Y$ and turning each zero into a one independently with probability $1/2$. Summing over the latent $Y$, a pattern of $X$ has unnormalised weight $2^{-\Lambda}t_{|X|}$. Under the law of $Y$ the counts $K$ and $bK$ have the same weight $\binom\Lambda K$, and their combined probability tends to one: all smaller powers are at most $K/b$, consecutive binomial ratios below $K$ are at most $K/(\Lambda-K+1)\le1/b$, there are only $O(\log K)$ smaller powers, and the next power exceeds $\Lambda$. Thus $|Y|/\Lambda$ tends in law to equal masses at $c=1/(b+1)$ and $1-c$, and any fixed set of positions of $X$ becomes a mixture, with equal weights, of independent bits with success probabilities $z_1=(1+c)/2$ and $z_2=1-c/2$. In three specified positions, a pattern with $k$ ones has weight proportional to $T_k(n)$, so $T_k(n)$ is asymptotically proportional to $\frac12\sum_{z\in\{z_1,z_2\}}z^k(1-z)^{3-k}$. For $b=2$ these values at $k=1,2,3$ are $(21,57,189)/432$, which gives \eqref{eq:dyad}. There are $\log_2N+O(1)$ such $n$ below $N$.
+\end{proof}
+\begin{figure}[ht]
+ \centering\includegraphics[width=.94\linewidth]{sharpness.pdf}
+ \caption{The first two compact ratios $h_1(n)$ and $h_2(n)$ for the strictly positive input \eqref{eq:noise} with $b=2$, against the number $n$ of ancestors of the post (top), and their difference (bottom). Orange points mark $n=3\cdot2^j-3$, where the difference stays near $20/533$. Values come from exact binomial sums.}\label{fig:gaps}
+\end{figure}
+
+By Proposition~\ref{prop:sample}, a positive fraction of these exceptional indices are realised as posts almost surely; at those posts the future is governed by a law that is not close to any percolation law. The next two subsections make this visible.
+
+\subsection{A four-element test}
+A \emph{diamond} is the four-element order with a bottom, a top and two incomparable elements between them. The models in this section are constructed witnesses chosen to make exceptions visible, not physically preferred couplings; events defined through posts and the order alone are of the covariant kind studied in \cite{BDGHS,DZ2023}. Start an era at a post. The first birth always gives a two-element chain. The four elements form a diamond exactly when the second birth chooses only the post, and the third chooses both middle elements (with the post optional). Writing $x=T_2(n)/T_1(n)$ and $y=T_3(n)/T_2(n)$, the probability is
+\begin{equation}
+ \dia(x,y)=\frac{x(1+y)}{(2+x)(3+3x+xy)}.\label{eq:diamond}
+\end{equation}
+For originary percolation in odds coordinates $x=y=\omega=p/(1-p)$, $\dia(\omega,\omega)<3/25$, because
+\[
+ 3(\omega+2)(\omega^2+3\omega+3)-25\omega(\omega+1)=(\omega-2)^2(3\omega+1)+(\omega-3)^2+5>0 .
+\]
+The endpoint laws give probability zero, so the same ceiling holds for any mixture of percolation laws. Along \eqref{eq:dyad}, $\dia\to574/4653>3/25$.
+
+\subsection{A diamond between consecutive posts}
+The event in \eqref{eq:diamond} refers to the first four elements of an era, which an observer of a completed causal set can identify only if the era's start is known. We therefore use an event defined by the order alone. Given that the element with $n$ ancestors is a post, let $A$ be the event that the next post is the top of a diamond formed with it, so that the interval between two consecutive posts is exactly a four-element diamond. If the first four elements form a diamond, its top is a post exactly when every later element lies above it, and neither middle element can be a post. Write $Z_d=\sum_{k=1}^d\binom dkT_k(n)$. At the $j$th birth after the top, given that all earlier births succeeded, failure means choosing only among the three elements below the top, which has probability $Z_3/Z_{3+j}$. Hence
+\begin{equation}
+ \PP(A)=\dia(x,y)\prod_{j\ge1}\Bigl(1-\frac{Z_3}{Z_{3+j}}\Bigr)\ \ge\ \dia(x,y)\Bigl(1-\frac{2Z_3}{Z_4}\Bigr),\label{eq:A}
+\end{equation}
+using $Z_{d+1}\ge2Z_d$, which follows from the monotonicity of $T_k(n)$ in $k$ for this input.
+
+For $\OP(p)$ with $0<p<1$, put $q=1-p$ and $\omega=p/q$. Up to a constant factor $Z_d=(1+\omega)^d-1$, so the $j$th survival factor is $(1-q^j)/(1-q^{j+3})$ and the product telescopes to $(1-q)(1-q^2)(1-q^3)$. Multiplying by $\dia(\omega,\omega)$ gives
+\begin{equation}
+ \PP_{\OP(p)}(A)=p^4(1-p)\ \le\ \frac{256}{3125}=0.08192,\label{eq:epochcap}
+\end{equation}
+with the maximum at $p=4/5$; the endpoints give zero, and a mixture over a parameter drawn once for the era obeys the same bound. Within one era the effective law is fixed by $n$, so a parameter that drifts within the era is not a relevant alternative.
+
+\begin{corollary}[Diamonds in one completed history]\label{cor:actualdiamonds}
+Use the input \eqref{eq:noise} with $b=8$. Among the realised posts with ancestor counts $n_j=9\cdot8^j-3$, the fraction followed by a four-element diamond interval converges almost surely to
+\[
+ \theta=\frac{56794}{330813}\prod_{d=4}^\infty\Bigl(1-\frac{z_3}{z_d}\Bigr)=0.154442318074\ldots,\qquad z_d=512(9/4)^d+18^d-513 .
+\]
+\end{corollary}
+\begin{proof}
+\emph{Limits along $n_j$.} Expanding $2^{-n}T_k(n)=\sum_{l\le k}\binom kl2^l\sum_{h\le n}\binom nh\sigma_{l+h}$, the ratio $\binom{\Lambda-3}{c\Lambda-l}/\binom\Lambda{c\Lambda}$ tends to $(1-c)^3(c/(1-c))^l$ for fixed $l$ and $c\in\{1/9,8/9\}$, and the smaller powers are exponentially negligible for each fixed $k$. After a common rescaling, $T_k(n_j)\to\sum_c(1-c)^3[(1+c)/(1-c)]^k$. This gives $\dia\to56794/330813$, $Z_3/Z_4\to413/4355$ and $Z_3/Z_d\to z_3/z_d$ for each $d$. Since $Z_{d+1}\ge2Z_d$, the tail of the survival product after $d=D$ is controlled by $2^{3-D}$ uniformly in $n$, so $\PP(A\mid n_j\text{ is a post})\to\theta$. (The lower bound in \eqref{eq:A} already gives a limit inferior above $0.139$.)
+
+\emph{Local indicators.} Number the births from zero. Let $J_n$ indicate that $n$ is a post, and $B_n$ that $n$ and $n+3$ are posts with a diamond on $[n,n+3]$; a four-element diamond between consecutive posts must occupy these labels under every natural labelling, so both indicators are determined by the completed order and the ancestor count. Restrict each post test to the window $[\max(0,n-s),n+s]$. A test that passes locally but misses a violation on the right requires the first element at distance $d>s$ not above $n$ to have none of its $d$ possible edges from $n,\ldots,n+d-1$; in the reference graph of Proposition~\ref{prop:sample}, which is contained in the actual order, this has probability at most $2^{-d}$. With the mirror bound on the left, the error of a local test for $J_n$ is at most $2\sum_{d>s}2^{-d}$, and for $B_n$ at most $4\sum_{d>s}2^{-d}$. A path between two labels stays between them, so each local test uses only the subset choices of births inside its own window.
+
+\emph{Strong law.} For indices at distance $k>6$, take $s=\lfloor(k-4)/3\rfloor$; the windows (enlarged by three for $B_n$) are disjoint, and subset choices at distinct births are independent even in the actual law. The covariances of the true indicators are therefore $O(2^{-\lfloor(k-4)/3\rfloor})$, separately for $J$ and for $B$, and as in Proposition~\ref{prop:sample} the centred sums $\sum_{j<M}(J_{n_j}-\E J_{n_j})$ and $\sum_{j<M}(B_{n_j}-\E B_{n_j})$ are $o(M)$ almost surely. Since $\E B_{n_j}=\E J_{n_j}\,\PP(A\mid J_{n_j}=1)$, $\PP(A\mid J_{n_j}=1)\to\theta$ and $\E J_{n_j}\ge\gamma(1/2)>0$, the realised fraction $\sum_{j<M}B_{n_j}/\sum_{j<M}J_{n_j}$ converges to $\theta$. Exact rational arithmetic with the product cut at $d=64$ and the tail bound places $\theta$ between $0.1544423180749142$ and $0.1544423180749143$.
+\end{proof}
+\begin{figure}[ht]\centering
+\includegraphics[width=.94\linewidth]{epoch-diamond.pdf}
+\caption{Left: two consecutive posts with two incomparable elements between them. Right: the probability $p^4(1-p)$ of this interval after a post in originary percolation with parameter $p$, with maximum $8.192\%$, and the limiting frequency $15.44\%$ at the specified exceptional posts of the base-eight model (dashed).}\label{fig:diamond}
+\end{figure}
+
+\subsection{How large can the separation become?}
+The diamond interval has probability at most $1/2$ in every CSG model, because the second birth of the era must choose only the post, an event of probability $1/(2+x)\le1/2$. This ceiling is approached by strictly positive models at realised posts.
+
+\begin{proposition}\label{prop:extremal}
+For every $\xi>0$ there is a strictly positive input satisfying the hypothesis of Proposition~\ref{prop:sample}, and a deterministic sequence of candidate ancestor counts, such that among the realised posts whose ancestor counts lie in that sequence the lower limiting fraction followed by a diamond interval exceeds $1/2-\xi$ almost surely.
+\end{proposition}
+\begin{proof}
+In the construction \eqref{eq:noise}, turn zeros into ones with probability $v\in(0,1)$ instead of $1/2$. With $a=v/(1-v)$ the couplings become $t_k=a^k\sum_{l\le k}\binom klv^{-l}\sigma_l$; they satisfy $t_{k+1}\ge a t_k$, and the localisation argument of Corollary~\ref{cor:actualdiamonds} applies with $2^{-d}$ replaced by $(1-v)^d$. At $\Lambda=(b+1)b^j$ and $n=\Lambda-3$, expanding $(1+a)^{-n}T_k(n)=a^k\sum_{l\le k}\binom klv^{-l}(\Ren^n\sigma)_l$ and taking the same binomial ratios gives the limiting rows, after a common rescaling,
+\[
+ R_k=\sum_{c\in\{1/(b+1),\,b/(b+1)\}}(1-c)^3\Bigl(\frac{v+(1-v)c}{(1-v)(1-c)}\Bigr)^k .
+\]
+With $W_b=(b^3+1)/(b+1)^3$ the limiting $Z_3,Z_4$ are $2/(1-v)^3-W_b$ and $(b+1)(1+1/b)/(1-v)^4-W_b$. Since $Z_{d+1}\ge(1+a)Z_d$, the survival product is at least $1-Z_3/(vZ_4)$, which tends to one as $b\to\infty$ for fixed $v$. Meanwhile $R_1,R_2,R_3$ tend to $a$, $a^2$ and $a^3+(1-v)^{-3}$, so $x\to a$ and $xy\to a^2+1/[a(1-v)^3]$. As $v\downarrow0$, $x\to0$ and $xy\to\infty$, so $\dia(x,y)\to1/2$. Choose $v$ first and then a finite $b$ large enough for the tolerance; with these parameters fixed, the argument of Corollary~\ref{cor:actualdiamonds} applies (the post frequency $\gamma(v)$ depends on $v$ but is positive).
+\end{proof}
+
+\begin{remark}[A simpler witness without realised posts]\label{rem:spikes}
+A cruder input already separates short histories from every percolation law. Take $t_j=1+16^j\,\mathbf 1\{j=2^h\text{ for some }h\ge0\}$ and $n=K-3$ with $K=2^h$. The spike at $K$ enters $T_3(n)$ and $T_4(n)$ (with weights $16^K$ and $n\,16^K$) but not $T_1(n),T_2(n)$, and earlier spikes give $T_2(n)\le T_1(n)$ with $T_2(n)/T_1(n)\to1$. Consider the unlabelled five-element order consisting of a diamond whose top lies below one further element. In $P_{n,4}$ it arises exactly when the second birth chooses only the post, the third chooses both middle elements, and the fourth chooses a subset containing the top of the diamond; with $x=T_2/T_1\to1$ and $y=T_3/T_2\to\infty$, its probability is $\dia(x,y)\,(T_1+3T_2+3T_3+T_4)/(4T_1+6T_2+4T_3+T_4)\to\frac13$. Under every $\OP(p)$, and every mixture, its probability is at most that of the diamond, below $3/25$. Hence $\liminf_h\inf_{0\le p\le1}\TV(P_{n,4},Q_{p,4})\ge\frac13-\frac3{25}=\frac{16}{75}$, already for unlabelled shapes. This input has no lower ratio bound, so Proposition~\ref{prop:sample} does not apply to it.
+\end{remark}
+
+\section{Complex growth amplitudes}\label{sec:complex}
+This section asks which of the preceding conclusions survive when the couplings are complex numbers, as in the complex (quantum) sequential growth models of Surya and Zalel \cite{SZ}. Positivity enters the classical proofs only through the exchangeable law of Lemma~\ref{lem:exch}; we show how far a substitute reaches and how interference can defeat it.
+
+\paragraph{Setting.} Let $t_0=1$ and $t_k\in\mathbb C$. With $\varpi$ earlier elements, the amplitude of a newborn whose past has $\varpi'$ elements, $m'$ of them maximal, is $\lambda(\varpi',m')/\lambda(\varpi,0)$, where $\lambda(\varpi',m')=\sum_{k=m'}^{\varpi'}\binom{\varpi'-m'}{k-m'}t_k$ \cite{RS,SZ}. The question of Surya and Zalel is whether these amplitudes on finite histories extend to a countably additive complex measure on infinite histories. In this section $T_i^t(n)=\sum_{j=0}^n\binom njt_{i+j}$ and $h_i^t(n)=T_{i+1}^t(n)/T_i^t(n+1)$ whenever the denominator is nonzero; $s_k=|t_k|$, and $u_k=t_k/s_k$ for $s_k>0$, $u_k=1$ otherwise. Statements about a fixed coordinate start after the denominators involved are nonzero. For a complex random variable $Z$, $\Var(Z)=\E|Z-\E Z|^2$.
+
+\subsection{Control by the absolute couplings}
+\begin{theorem}[Sector condition]\label{thm:sector}
+Suppose $s$ has unbounded support and, for each $i\le m$ and all large $n$, $|T_i^t(n+1)|\ge\kappa_iT_i^s(n+1)$ with $\kappa_i>0$. Then for every $\eta>0$, all $h_i^t(n)$ with $i\le m$ lie within $\eta$ of the real number $h_1^s(n)$ except at $O_{t,m,\eta}(\log N)$ indices $n<N$. The hypothesis holds with $\kappa_i=\cos\alpha$ if all nonzero $t_k$ lie in a sector of half-angle $\alpha<\pi/2$.
+\end{theorem}
+\begin{proof}
+Give each binary string of length $L=n+1$ weight $s_{i+K}$, $K$ its number of ones, and normalise. Put $Y=K/L$, $U=u_{i+K}$ and $p=\E Y=h_i^s(n)$. Reweighting by $U$ gives $h_i^t(n)=\E(YU)/\E U$, so $h_i^t(n)-p=\E[(Y-p)(U-\E U)]/\E U$ and, by the Cauchy--Schwarz inequality,
+\[
+ |h_i^t(n)-p|^2\le\frac{\Var(Y)\,(1-|\E U|^2)}{|\E U|^2}.
+\]
+Here $|\E U|\ge\kappa_i$ by hypothesis, and Lemma~\ref{lem:exch} applied to $s$ gives $\Var(Y)\le\frac14[1/L+(\Delta^s_i(n-1))_+]$ for $L\ge2$. (If $s_1=0$, first apply a finite iterate $\Ren^b$ so that $(\Ren^bs)_1>0$; this only shifts the index.) Theorem~\ref{thm:main}, applied to $s$ with one more row, gives $\sum_{n<N}|h_i^t(n)-h_i^s(n)|^2=O(\log N)$ after a finite initial segment, and Theorem~\ref{thm:main} at tolerance $\eta/2$ completes the count. For the sector statement, rotate the sector onto the positive axis and take real parts.
+\end{proof}
+
+The sector theorem compares the complex coordinates with a \emph{real} percolation parameter. For finite support the leading term $t_dn^{d-i}/(d-i)!$ of each nonzero $T_i^t(n)$ has a common phase, which cancels in the ratios and gives the classical tree limit. Without a sector condition the conclusion can fail through cancellation. For $t_k=[1+\mathrm i(-3)^k]/(1+\mathrm i)$,
+\[
+ T_i^t(n)=\frac{2^n}{1+\mathrm i}\bigl[1+\mathrm i(-1)^n(-3)^i\bigr],
+\]
+all denominators are nonzero, the projective class of the iterates has period two, and $T_1^tT_3^t-(T_2^t)^2=-48\,\mathrm i\,(-1)^n\,4^n/(1+\mathrm i)^2\ne0$, so $h_1^t(n)\ne h_2^t(n)$ at every $n$.
+
+\subsection{An infinite-history measure with winding phases}
+Consider $t_k=r^ku_k$ with $r>0$, $|u_k|=1$ and $u_0=1$, and let $p=r/(1+r)$, $q=1-p$. The reference law is ordinary percolation: at birth $n$ each of the $n$ earlier elements is chosen independently with probability $p$, choices at different births are independent, and the transitive closure gives the causal set. If $B_n\sim\mathrm{Bin}(n,p)$ is the number chosen and $\chi_n=\E u_{B_n}$, then $\lambda(n,0)=(1+r)^n\chi_n$. Define the \emph{phase energy}
+\[
+ \mathcal E(u)=\sum_{j\ge0}(j+1)\,|u_{j+1}-u_j|^2 .
+\]
+
+\begin{theorem}[Finite phase energy]\label{thm:energy}
+Suppose $\chi_n\ne0$ for every $n$ and $\mathcal E(u)<\infty$. Then
+\begin{equation}
+ \sum_{n\ge1}\bigl(1-|\chi_n|^2\bigr)\le\frac qp\,\mathcal E(u),\tag{$\ast$}
+\end{equation}
+the finite-history amplitudes extend to a complex measure on the $\sigma$-algebra generated by cylinder sets, this measure is absolutely continuous with respect to the percolation law, and for every fixed $i$, $h_i^t(n)$ is defined for all large $n$ with $\sum_n(n+1)|h_i^t(n)-p|^2<\infty$.
+\end{theorem}
+\begin{proof}
+\emph{The estimate $(\ast)$.} The Efron--Stein inequality \cite{Steele} for functions of independent variables, applied to the real and imaginary parts of $u_{B_n}$ as a function of $n$ independent Bernoulli inputs, gives
+\[
+ 1-|\chi_n|^2=\Var(u_{B_n})\le npq\,\E\bigl|u_{B_{n-1}+1}-u_{B_{n-1}}\bigr|^2 ,
+\]
+because resampling one input changes $B_n$ by one exactly when that input changes value. Since $n\binom{n-1}j=(j+1)\binom n{j+1}$, summing powers of $q$ gives $\sum_{n\ge j+1}n\,\PP(B_{n-1}=j)=(j+1)/p^2$, and interchanging nonnegative sums proves $(\ast)$. Hence $|\chi_n|\to1$ and $\prod_n|\chi_n|^{-2}<\infty$, equivalently $\sum_n(|\chi_n|^{-1}-1)<\infty$; in the notation of Surya and Zalel, $|\chi_n|^{-1}-1$ is their quantity $\zeta^a_n$ \cite[Eq.~(45)]{SZ}, so their sufficient condition \cite[Cor.~3.6]{SZ} already gives extension. We give a direct construction that also yields absolute continuity.
+
+\emph{Density.} Work with the independent choices before transitive closure. On the first $N$ births let $Z_N=\prod_{n\le N}u_{B_n}/\chi_n$. This is a complex martingale with mean one and $\E|Z_N|^2=\prod_{n\le N}|\chi_n|^{-2}$, so it converges in $L^2$ to a density $Z_\infty$. At birth $n$ a particular subset of size $k$ has amplitude $p^kq^{n-k}u_k/\chi_n=t_k/\lambda(n,0)$. A past with $\varpi'$ elements and $m'$ maximal elements requires all $m'$ maximal elements to be chosen, allows any subset of the other $\varpi'-m'$, and excludes everything else; summing gives $\lambda(\varpi',m')/\lambda(n,0)$. So the push-forward $\mu$ of $Z_\infty\,d\PP$ under transitive closure has the prescribed cylinder amplitudes and is absolutely continuous with respect to the percolation law. Its total variation is at most $\|Z_\infty\|_1<\infty$, so it restricts to a complex measure on any sub-$\sigma$-algebra, in particular on the covariant events of \cite{SZ,BDGHS}.
+
+\emph{Coordinates.} For fixed $i$ the shifted phases $(u_{i+j})_j$ also have finite energy, and the variance bound in $(\ast)$ uses only unit modulus. Put $L=n+1$ and $U=u_{i+B_L}$; eventually $|\E U|\ge1/2$. Since $B_L$ is exactly binomial, $\Var(B_L/L)=pq/L$, and the bound in the proof of Theorem~\ref{thm:sector} gives $L|h_i^t(n)-p|^2\le4pq(1-|\E U|^2)$, which is summable.
+\end{proof}
+
+\paragraph{A winding example.} Take $r=1$ and $u_j=\exp[\tfrac{\mathrm i}4\log\log(e+j)]$. The derivative of the phase gives $|u_{j+1}-u_j|\le1/[4(e+j)\log(e+j)]$, and since $f(x)=1/[(e+x)\log^2(e+x)]$ decreases,
+\[
+ \mathcal E(u)\le\frac1{16}\Bigl[f(0)+\int_0^\infty f(x)\,dx\Bigr]=\frac{1+1/e}{16}<1 .
+\]
+Here $q/p=1$, so $(\ast)$ forces $|\chi_n|^2>0$ for every $n$. The phase grows without bound while its increments tend to zero, so every point of the unit circle is a limit point of $(u_j)$; the model lies outside the eventually collinear families of \cite[Claim~3.9]{SZ}. By contrast, complex percolation $t_k=t^k$ with $t\notin[0,\infty)$, whose phase advances by a fixed angle at every step, does not extend \cite{DJS}. In the winding example the amplitude measure exists, every event of zero percolation probability has zero amplitude, and each fixed $h_i^t(n)$ tends to $1/2$. For an event $E$, the associated rank-one quantum measure is $|\mu(E)|^2$; these values are not classical probabilities.
+
+For the whole finite-energy family, $|\chi_n|\to1$ gives $\sum_n|g_n|<\infty$ for $g_n=1/\lambda(n,0)$, the amplitude of an empty selection at birth $n$. The \emph{originary} event, that the first element is the unique minimal element, requires a nonempty selection at every birth, so its amplitude is $\prod_{n\ge1}(1-g_n)$ \cite[Eq.~(67)]{SZ}; it vanishes exactly when some factor does. In the winding example the first $120$ factors give, to twelve decimal places,
+\[
+ \mu(\mathrm{originary})=0.288537645184+0.023654625413\,\mathrm i,\qquad|\mu(\mathrm{originary})|^2=0.083813513992 .
+\]
+Here $|\chi_n|\ge c=\sqrt{1-(1+e^{-1})/16}$, so $|g_n|\le2^{-n}/c$, and the omitted factors change the product by at most its modulus times $\exp(2^{-120}/c)-1$, less than $2.3\times10^{-37}$. The computation was repeated at two arithmetic precisions and two truncations with agreement in all printed digits.
+
+\subsection{The entire future of a late post}
+For finite-energy models the amplitudes live on a space of infinite histories, so one can condition on infinite events. Number the elements $0,1,\ldots$ and let $E_i$ be the event that every element born after $i$ lies above $i$. At birth $i+j$ the newborn joins the future of $i$ exactly when it chooses at least one of $i,\ldots,i+j-1$ (given that all earlier births did); choices of elements before $i$ cannot help. Under the reference law the births are independent, so
+\[
+ a_p=\PP(E_i)=\prod_{j\ge1}(1-q^j)>0 .
+\]
+Conditioned on $E_i$, the choices within the era are independent across births and nonempty at each, and after transitive closure their law is exactly $\OP(p)$; choices of earlier elements do not change the order within the era.
+
+Let $W_i=\prod_{n\ge i+1}u_{B_n}/\chi_n$ be the future factor of the density, an $L^2$ limit, and $\nu_i=W_i\,d\PP$ on the future choices. Independence and unit mean give
+\[
+ \eta_i^2=\E|W_i-1|^2=\prod_{n\ge i+1}|\chi_n|^{-2}-1\longrightarrow0 .
+\]
+Since $|\nu_i(E_i)-a_p|\le\eta_i\sqrt{a_p}$, the complex conditional measure $\nu_i(\cdot\mid E_i)$ is defined for all large $i$. With $\|\rho\|_{\mathrm{var}}=\sup_{|f|\le1}|\int f\,d\rho|$ over complex test functions,
+\[
+ \bigl\|\nu_i(\cdot\mid E_i)-\PP(\cdot\mid E_i)\bigr\|_{\mathrm{var}}\le\frac{2\eta_i}{\sqrt{a_p}-\eta_i}\qquad(\eta_i<\sqrt{a_p}),
+\]
+because $\E[\mathbf 1_{E_i}|W_i-1|]\le\eta_i\sqrt{a_p}$ bounds both the error in the numerator for each test function and the error in the normalisation. Pushing forward to the order of the era cannot increase this norm. Thus the amplitude law of the \emph{entire} future after $i$ approaches originary percolation in variation.
+
+For $i$ to be a post it must also lie above every earlier element. Let $A_i$ be that event and $A_i^{(l)}$ the event that $i$ lies above the last $l$ earlier elements. By backward induction, $A_i$ occurs exactly when every $j<i$ has an arrow to some element in $\{j+1,\ldots,i\}$; arrows from different source elements are independent under the reference law, so
+\[
+ \PP(A_i^{(l)})=\prod_{j=1}^l(1-q^j),\qquad\PP(A_i^{(l)}\setminus A_i)\le q^{l+1}/p .
+\]
+With $\nu=Z_\infty\,d\PP$, the event $A_i^{(l)}$ depends only on births after $i-l$, so $|\nu(A_i^{(l)})-\PP(A_i^{(l)})|\le\eta_{i-l}$, while $|\nu(A_i^{(l)})-\nu(A_i)|\le\|Z_\infty\|_2(q^{l+1}/p)^{1/2}$. Taking $l=\lfloor i/2\rfloor$ gives $\nu(A_i)\to a_p$. The density factorises at birth $i$, and $A_i$ depends only on earlier choices, so
+\[
+ \nu(i\text{ is a post})=\nu(A_i)\,\nu(E_i)\longrightarrow a_p^2 ,
+\]
+and the past event cancels from the conditional law of the future whenever its amplitude is nonzero. Conditioning on the whole post is therefore well defined at every sufficiently late index, with the variation bound above. The classical value $a_p^2$ is the limiting post probability in percolation \cite{BSW,ABBJ}. The post event has a covariant description, ``there is a post with exactly $i$ predecessors'', since every natural labelling places such a post at index $i$; covariant post events of this kind are studied in \cite{BDGHS,DZ2023}. Its rank-one quantum measure tends to $a_p^4$. None of this asserts that posts occur in any particular realisation.
+
+\subsection{Destructive interference at a prescribed birth}
+Surya and Zalel note that the originary amplitude vanishes trivially when $t_1=0$, and state the expectation that such preclusions can also occur, through subtle phase cancellations, when the first factor is not trivially zero \cite[discussion after Eq.~(67)]{SZ}; they print this condition as $q_1\neq0$, but in their notation $q_1=(1+t_1)^{-1}$, so the surrounding discussion suggests $q_1\ne1$, equivalently $t_1\ne0$, which is how we read it. The following construction realises this with every coupling nonzero.
+
+\begin{proposition}\label{prop:preclusion}
+For every $d\ge2$ let $r>0$ solve $\sum_{k=1}^{d-1}\binom dkr^{k-d}=1$, and set $t_k=r^ku_k$ with $u_0=1$, $u_k=\mathrm i$ for $1\le k<d$, $u_d=-\mathrm i$ and $u_k=1$ for $k>d$. Then all $t_k\ne0$, the model satisfies the hypotheses of Theorem~\ref{thm:energy}, and the originary event has amplitude zero, the only vanishing factor being the one at birth $d$.
+\end{proposition}
+\begin{proof}
+The left side of the defining equation decreases strictly from $\infty$ to $0$ in $r$, so $r$ exists and is unique. The phases are eventually constant, so $\mathcal E(u)<\infty$. We have $\operatorname{Re}\lambda(n,0)=1+\sum_{k>d}\binom nkr^k\ge1$, so $\chi_n\ne0$ for every $n$; the imaginary part is positive for $1\le n<d$; at $n=d$ it equals $r^d[\sum_{k=1}^{d-1}\binom dkr^{k-d}-1]=0$, so $\lambda(d,0)=1$; and $\operatorname{Re}\lambda(n,0)>1$ for $n>d$. Hence $g_d=1$ and every other factor $1-g_n$ is nonzero. Moreover $\lambda(n,0)=(1+r)^n+O(n^d)$, so $\sum_{n>d}|g_n|<\infty$ and the product converges to zero only through the factor at $d$.
+\end{proof}
+For $d=2$ one finds $r=2$. Given the two-element chain, adding an element above the root alone has amplitude $2\mathrm i$ and adding one above both existing elements has amplitude $-2\mathrm i$; these are the two transitions that keep a unique origin at that step, and their amplitudes cancel although neither is zero. In the same model the amplitude for a sufficiently late index to be a post is nonzero and tends to $a_{2/3}^2$.
+
+\section{Conclusions, scope and open problems}\label{sec:conclusions}
+This section summarises what has been proved and what remains open.
+
+For every nonnegative coupling sequence with $t_1>0$, cosmic renormalisation leaves at most $O(\log N)$ of the first $N$ ancestor counts at which the first few effective couplings are far from every percolation law, and this order is attained. Whole finite histories of length $H$ after a post are close to percolation at the parameter $h_1(n)$ for all but a vanishing fraction of ancestor counts as long as $H=o((N/\log N)^{1/3})$, with a constant that is the same for every coupling sequence. The theorem does not select a percolation parameter: $h_1(n)$ may wander for ever, as in MORS's examples, so the result is a statement of approach to the percolation \emph{family}, not of convergence to a member. Exceptional ancestor counts can be realised as posts and can be detected in a single completed causal set through the frequency of diamond intervals between consecutive posts.
+
+In complex sequential growth with geometric coupling moduli and nonzero normalisers, finite phase energy gives an amplitude measure on infinite histories even when the coupling phases wind for ever, and conditioning on a late post then yields an era whose amplitude law is close to originary percolation in variation. A period-two example shows that without such control interference can keep the coordinates apart, and a finite construction shows that interference can preclude a unique origin with all couplings nonzero.
+
+\paragraph{Scope.} CSG is a precursor model in causal-set quantum gravity, and its continuum limits are not manifold-like in dimension two or more \cite{BG}. The results give probabilities and amplitudes for specified mathematical models of discrete growth; relating them to an observed spacetime would require a continuum model and a physical identification of observables. Rank-one quantum measures $|\mu(E)|^2$ are not classical probabilities. More general dynamics with operator-valued amplitudes would need a different extension argument.
+
+\paragraph{Open problems.} (1) The optimal exponent of $H$ in Theorem~\ref{thm:window}: the proof gives $3$, and the sharp example shows only that some growth in $N$ is unavoidable. (2) A description of realised posts without a lower ratio bound, for example under the mean-size condition attributed to Brightwell \cite{DowkerICTS}, or an input whose realised posts are almost surely eventually all exceptional. (3) A necessary and sufficient phase condition for the extension of complex growth with geometric moduli, between finite phase energy and the non-extension of complex percolation \cite{DJS}.
+
+\section*{Computational materials and provenance}\label{sec:provenance}
+\addcontentsline{toc}{section}{Computational materials and provenance}
+The supplementary code uses exact rational arithmetic except for the winding-phase amplitude, which uses multiple-precision arithmetic at two precisions, and the comparisons with logarithmic bounds in the window check, which use floating-point logarithms. It checks: the exchangeable identities and the drift and variance identities of Lemma~\ref{lem:exch} (40,190 nondegenerate cases from binary coupling prefixes of length eleven, and further cases from ternary vectors); the marked sampling law and the population variance identity behind Lemma~\ref{lem:onebirth}; the one-birth bound of Lemma~\ref{lem:onebirth} (exact distances of size laws), the variation bound of Lemma~\ref{lem:var} and the sum in Theorem~\ref{thm:window} on eleven test inputs, including inputs with zeros, finite support, spikes and arbitrarily small couplings, together with $54$ cases at $n=256,1024,4096$ where the one-birth bound is mostly below one and therefore not automatic; the limits \eqref{eq:dyad} (with finite-$n$ values approaching them), $574/4653$ and the data of Figure~\ref{fig:gaps}; the diamond constants and the enclosure of $\theta$; the four-element shape probabilities; the limit $1/3$ in Remark~\ref{rem:spikes}; the complex transition amplitudes on all 357 histories obtained from the 1,024 directed-edge configurations on five labelled elements; and the originary amplitude, with agreement between the two precisions and truncations. The scripts raise an error on any failed check, including under optimised Python, and the supplement's README gives the exact commands and pinned package versions. The finite checks test algebra and indexing; the asymptotic statements rest on the proofs.
+
+The literature search for later work (December 2026) covered the works citing MORS, Brightwell--Georgiou and Surya--Zalel listed by Semantic Scholar, arXiv searches for cosmic renormalisation, classical and complex sequential growth and posts, and the later papers \cite{DZ2017,DZ2023,BL,DowkerICTS}. None proves Conjecture~\ref{conj:MORS} or gives a rate; Dowker's 2025 lectures still list the related problems on posts and self-tuning as open.
+
+\paragraph{AI-use statement.} This manuscript was prepared with substantial assistance from AI systems, which drafted the arguments, ran the computations and carried out internal reviews; it merges two drafts prepared in the same project, one of which introduced the coupling-uniform variation bound (Lemma~\ref{lem:var}) and an earlier uniform window bound with exponent four. The assessment is internal and AI-assisted; the paper has not been externally refereed.
+
+\begin{thebibliography}{99}
+\bibitem{ABBJ} N. Alon, B. Bollob\'as, G. Brightwell and S. Janson (1994). Linear extensions of a random partial order. \emph{Annals of Applied Probability}, 4(1), 108--123. \href{https://doi.org/10.1214/aoap/1177005202}{doi:10.1214/aoap/1177005202}.
+\bibitem{AM} A. Ash and P. McDonald (2003). Moment problems and the causal set approach to quantum gravity. \emph{Journal of Mathematical Physics}, 44(4), 1666--1678. \href{https://doi.org/10.1063/1.1519668}{doi:10.1063/1.1519668}.
+\bibitem{AMposts} A. Ash and P. McDonald (2005). Random partial orders, posts, and the causal set approach to discrete quantum gravity. \emph{Journal of Mathematical Physics}, 46(6), 062502. \href{https://doi.org/10.1063/1.1922070}{doi:10.1063/1.1922070}.
+\bibitem{BSW} L. Bombelli, I. Seggev and S. Watson (2008). A computation of the expected number of posts in a finite random graph order. Preprint, \href{https://arxiv.org/abs/0809.2258}{arXiv:0809.2258}.
+\bibitem{BDGHS} G. Brightwell, H. F. Dowker, R. S. Garc\'ia, J. Henson and R. D. Sorkin (2003). ``Observables'' in causal set cosmology. \emph{Physical Review D}, 67, 084031. \href{https://doi.org/10.1103/PhysRevD.67.084031}{doi:10.1103/PhysRevD.67.084031}.
+\bibitem{BG} G. Brightwell and N. Georgiou (2010). Continuum limits for classical sequential growth models. \emph{Random Structures \& Algorithms}, 36(2), 218--250. \href{https://doi.org/10.1002/rsa.20278}{doi:10.1002/rsa.20278}.
+\bibitem{BL} G. Brightwell and M. Luczak (2016). The mathematics of causal sets. In \emph{Recent Trends in Combinatorics}, IMA Volumes in Mathematics and its Applications 159, Springer, 339--365. \href{https://doi.org/10.1007/978-3-319-24298-9_15}{doi:10.1007/978-3-319-24298-9\_15}; \href{https://arxiv.org/abs/1510.05612}{arXiv:1510.05612}.
+\bibitem{DF} P. Diaconis and D. Freedman (1980). Finite exchangeable sequences. \emph{Annals of Probability}, 8(4), 745--764. \href{https://doi.org/10.1214/aop/1176994663}{doi:10.1214/aop/1176994663}.
+\bibitem{DowkerICTS} F. Dowker (2025). \emph{A dialogue between the mathematics and physics of discrete spacetime}. Lecture slides, International Centre for Theoretical Sciences, Bengaluru. \href{https://www.icts.res.in/sites/default/files/seminar\%20doc\%20files/ICTS\%20Bengaluru\%202025\%20new\%20\%281\%29.pdf}{Slides}.
+\bibitem{DJS} F. Dowker, S. Johnston and S. Surya (2010). On extending the quantum measure. \emph{Journal of Physics A: Mathematical and Theoretical}, 43, 505305. \href{https://doi.org/10.1088/1751-8113/43/50/505305}{doi:10.1088/1751-8113/43/50/505305}.
+\bibitem{DZ2017} F. Dowker and S. Zalel (2017). Evolution of universes in causal set cosmology. \emph{Comptes Rendus Physique}, 18(3--4), 246--253. \href{https://doi.org/10.1016/j.crhy.2017.03.002}{doi:10.1016/j.crhy.2017.03.002}.
+\bibitem{DZ2023} F. Dowker and S. Zalel (2023). Observables for cyclic causal set cosmologies. \emph{Classical and Quantum Gravity}, 40, 155015. \href{https://doi.org/10.1088/1361-6382/ace149}{doi:10.1088/1361-6382/ace149}.
+\bibitem{FK} S. Foss and T. Konstantopoulos (2018). Limiting properties of random graph models with vertex and edge weights. \emph{Journal of Statistical Physics}, 173, 626--643. \href{https://doi.org/10.1007/s10955-018-2080-3}{doi:10.1007/s10955-018-2080-3}.
+\bibitem{MORS} X. Mart\'in, D. O'Connor, D. P. Rideout and R. D. Sorkin (2001). ``Renormalization'' transformations induced by cycles of expansion and contraction in causal set cosmology. \emph{Physical Review D}, 63, 084026. \href{https://doi.org/10.1103/PhysRevD.63.084026}{doi:10.1103/PhysRevD.63.084026}; \href{https://arxiv.org/abs/gr-qc/0009063}{arXiv:gr-qc/0009063}.
+\bibitem{RS} D. P. Rideout and R. D. Sorkin (1999). Classical sequential growth dynamics for causal sets. \emph{Physical Review D}, 61, 024002. \href{https://doi.org/10.1103/PhysRevD.61.024002}{doi:10.1103/PhysRevD.61.024002}.
+\bibitem{Sorkin} R. D. Sorkin (2000). Indications of causal set cosmology. \emph{International Journal of Theoretical Physics}, 39, 1731--1736. \href{https://doi.org/10.1023/A:1003629312096}{doi:10.1023/A:1003629312096}.
+\bibitem{Stam} A. J. Stam (1978). Distance between sampling with and without replacement. \emph{Statistica Neerlandica}, 32(2), 81--91. \href{https://doi.org/10.1111/j.1467-9574.1978.tb01387.x}{doi:10.1111/j.1467-9574.1978.tb01387.x}.
+\bibitem{Steele} J. M. Steele (1986). An Efron--Stein inequality for nonsymmetric statistics. \emph{Annals of Statistics}, 14(2), 753--758. \href{https://doi.org/10.1214/aos/1176349952}{doi:10.1214/aos/1176349952}.
+\bibitem{Surya} S. Surya (2019). The causal set approach to quantum gravity. \emph{Living Reviews in Relativity}, 22, 5. \href{https://doi.org/10.1007/s41114-019-0023-1}{doi:10.1007/s41114-019-0023-1}.
+\bibitem{SZ} S. Surya and S. Zalel (2020). A criterion for covariance in complex sequential growth models. \emph{Classical and Quantum Gravity}, 37, 195030. \href{https://doi.org/10.1088/1361-6382/ab987f}{doi:10.1088/1361-6382/ab987f}. Equation numbers refer to \href{https://arxiv.org/abs/2003.11311}{arXiv:2003.11311}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "How often does causal-set growth look like percolation after a cosmic bounce?"
+abstract: "Unrefereed research candidate. A sharp answer to the density conjecture of Martín, O'Connor, Rideout and Sorkin for classical sequential growth of causal sets: after a post, the renormalised couplings fail any fixed finite test of closeness to transitive percolation at only O(log N) of the first N ancestor counts, and this order is attained. Summed over the first N ancestor counts, the total-variation error of the first H births after the post is at most 27 H^3 [1 + log(N+H)] for every coupling sequence. In one strictly positive model a four-element diamond between consecutive posts occurs with limiting frequency 15.44% at specified exceptional posts, while no percolation law exceeds 8.192%. For complex growth with geometric moduli, finite phase energy gives amplitudes on infinite histories with winding phases, and interference can cancel a unique origin at any prescribed birth."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24748076"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24748076"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24748075"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/causal-set-growth-percolation-density"
+url: "https://evidencepress.org/releases/causal-set-growth-percolation-density/"
+license: CC0-1.0
+keywords:
+  - causal sets
+  - classical sequential growth
+  - transitive percolation
+  - cosmic renormalisation
+  - quantum measure
+preferred-citation:
+  type: article
+  title: "How often does causal-set growth look like percolation after a cosmic bounce?"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24748076"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

@@ -1,0 +1,77 @@
+{
+  "N": 40,
+  "H": 8,
+  "inputs": {
+    "geometric_3": {
+      "V_L_at_L=48": 0.0,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 0.0,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "constant": {
+      "V_L_at_L=48": 0.0,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 0.0,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "eps_tail": {
+      "V_L_at_L=48": 0.000244,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 5.1e-05,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "finite_support_gap": {
+      "V_L_at_L=48": 1.251701,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 27.667964,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "tree_only": {
+      "V_L_at_L=48": 0.0,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 0.0,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "dyadic_spikes": {
+      "V_L_at_L=48": 4.319518,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 100.048785,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "powers_of_two_only": {
+      "V_L_at_L=48": 1.458568,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 29.458586,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "superexponential": {
+      "V_L_at_L=48": 0.111111,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 3.959402,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "tiny_then_huge": {
+      "V_L_at_L=48": 0.000999,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 0.032914,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "alternating": {
+      "V_L_at_L=48": 1.166667,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 10.84072,
+      "27H^3(1+log(N+H))": 67339.483
+    },
+    "noise_b2": {
+      "V_L_at_L=48": 0.436357,
+      "bound_1+2log(49)": 8.783641,
+      "sum_n_sum_d_one_birth_TV": 11.609807,
+      "27H^3(1+log(N+H))": 67339.483
+    }
+  },
+  "large_n_cases": 54,
+  "large_n_bounds_below_one": 47,
+  "large_n_max_distance": 0.054563,
+  "max_ratio_distance_to_per_birth_bound": 0.08021,
+  "status": "ALL CHECKS PASSED"
+}

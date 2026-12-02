@@ -1,0 +1,3 @@
+Exact rational enclosure using d=4,...,64 (computed, rounded outward):
+0.1544423180749142 < theta < 0.1544423180749143
+Interval width < 6.69786787122747e-20

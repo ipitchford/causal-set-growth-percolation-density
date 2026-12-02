@@ -1,0 +1,13 @@
+729 coupling vectors, 10509 Pascal checks, 3645 population checks passed.
+96 exact marked-sampling laws agree with direct subset weights.
+K, past size, T2/T1, log2(T3/T2) lower integer bound, shape-witness lower bound (limit 16/75 = 0.213333...)
+4 1 0.9416058 7 0.145463671987
+8 5 0.9984163 12 0.176197370152
+16 13 0.9999982 21 0.193725010234
+32 29 1.0 37 0.203232323226
+64 61 1.0 70 0.208205128205
+128 125 1.0 134 0.210749354005
+256 253 1.0 263 0.212036316472
+512 509 1.0 519 0.212683560754
+1024 1021 1.0 1032 0.213008130081
+percolation side of the 16/75 witness: checked

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={A causal-set growth model with infinitely many posts of vanishing density},pdfauthor={Anonymous}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{proposition}{Proposition}
+\title{A causal-set growth model with infinitely many posts of vanishing density}
+\author{Anonymous}
+\date{Supplement S1 to ``How often does causal-set growth look like percolation after a cosmic bounce?'', December 2026}
+\begin{document}
+\maketitle
+\paragraph{Purpose.} The main paper shows that cosmic renormalisation leaves only a logarithmically small set of exceptional ancestor counts, and that this transfers to realised posts whenever a realisation has many more than $\log N$ posts below $N$ (Corollary~5.1 there). Its sampling result for posts assumes a uniform lower bound on coupling ratios, which forces posts of positive density and an effective percolation parameter bounded away from zero. Cosmologically motivated ``self-tuning'' scenarios ask instead for eras that grow longer while the effective parameter decreases \cite{dowkerICTS}. This note gives one explicit model of that kind and proves quantitative statements about its posts, its eras and its effective growth law.
+
+\paragraph{Setting.} A classical sequential growth model generates a random order on the natural numbers. At birth \(k\), it chooses a subset of the \(k\) earlier vertices. A specified subset \(S\) receives probability proportional to \(t_{|S|}\), independently of all earlier choices. Each chosen vertex precedes the newborn, and transitive closure gives the order. A \emph{post} is a vertex comparable with every other vertex in the completed order. Its ancestry is its birth label.
+
+Dowker's 2025 lectures \cite{dowkerICTS}, slides 8--10, call for concrete models in which posts recur and the effective percolation parameter decreases, and state an unpublished theorem of Brightwell: there are almost surely infinitely many posts when the mean fraction $p_n$ of earlier elements chosen at birth $n$ satisfies $p_n\ge c/\log n$ for some $c>\pi^2/3$. Brightwell and \L{}uczak \cite{BL} describe the same threshold as strongly suggested by calculations. In the model below $p_n$ is of order $1/\log\log n$, so infinitely many posts are expected from that criterion; the contribution here is quantitative. Sorkin \cite{Sorkin} analysed factorially suppressed couplings on the assumption of infinitely many posts. Ahmed and Rideout \cite{Ahmed2010} report a different example with infinitely many posts, \(t_k=(\alpha/\log k)^k\) at large \(k\) for \(\alpha>\pi^2/3\), citing Brightwell. The finite-root theorem of Mart\'in et al.\ \cite{MORS} already gives the zero-parameter limit in that example, and Ash and McDonald \cite{AM} prove recurrence for a class of growth models. In the random graph order with fixed edge probability the density of posts was computed by Alon, Bollob\'as, Brightwell and Janson \cite{ABBJ}. The following example comes with an explicit post-count lower bound, an approximation to the growth law for an increasing number of births and a conditional bound on the length of the next epoch. The result concerns the number of elements between posts in the model. Interpreting that count as a physical duration or spatial volume requires further information.
+
+For later comparison, \emph{originary percolation} with parameter \(p\) starts at a single root. Each birth independently selects its predecessors with probability \(p\), conditional on selecting at least one. After a post of ancestry \(n\), the general model has effective nonempty subset weights
+\[
+ A_j(n)=\sum_{\ell=0}^n\binom n\ell t_{j+\ell}\qquad(j\ge0);
+\]
+only $j\ge1$ enters the effective law, and $A_0$ is used in the proof.
+This follows by summing over the possible choices of predecessors before the post. The requirement that all future vertices descend from it imposes a nonempty within-era choice at each birth.
+Choose \(t_0=1\) and
+\[
+ R(k)=\frac{t_{k+1}}{t_k}=\frac{1}{\log\log(k+e^e)},\qquad
+ b_k=\frac{R(k)}{1+R(k)}.
+\]
+All logarithms are natural. Number the vertices from zero. Write \(P(N)\) for the number of posts with label less than \(N\), and \(H_n\) for the number of births after label \(n\) until the next post (with value \(\infty\) if none follows).
+
+\begin{proposition}
+Almost surely \(P(N)/N\to0\) and, for a constant \(c>0\) and all sufficiently large \(N\),
+\[
+ P(N)\ \ge\frac{cN}{(\log N)^{1+\pi^2/3}\log\log N}.
+\]
+Every fixed ratio \(A_{j+1}(n)/A_j(n)\) decreases with \(n\). These ratios are asymptotic to \(1/\log\log n\), uniformly for \(0\le j\le n\). If \(K_n=o(\log\log n)\), then \(\Pr(H_n\le K_n\mid n\ {\rm post})\to0\). The total variation distance between the effective law of the first \(\lfloor\sqrt{\log n}\rfloor\) births and originary percolation of parameter \(b_n\) tends to zero. The mean of the first \(s\) realised inter-post lengths tends to infinity with \(s\), almost surely.
+\end{proposition}
+
+\begin{proof}
+Give \(K\) the probabilities proportional to \(\binom nk t_{j+k}\). Then \(A_{j+1}(n)/A_j(n)=\mathbb E R(j+K)\). Raising \(n\) stochastically increases \(K\), since \(\binom{n+1}k/\binom nk=(n+1)/(n+1-k)\) increases in \(k\) and the new distribution admits one additional value above the old support. This proves monotonicity. For \(j\le n\), the likelihood-ratio comparison bounds \(K\) below stochastically by \({\rm Bin}(n,b_{2n})\). Indeed the ratio of consecutive subset weights is at least \(R(2n)\). With \(d_n=\lfloor n b_{2n}/2\rfloor\), the binomial exponential tail gives
+\[
+ R(2n)\le\mathbb ER(j+K)\le R(d_n)+R(0)e^{-nb_{2n}/8}.
+\]
+Both bounding values of \(R\) are asymptotic to \(1/\log\log n\). More precisely the difference between \(R(d_n)\) and \(R(2n)\) is \(O(\log\log\log n/[(\log n)(\log\log n)^2])\). This follows by taking \(\log d_n=\log n-O(\log\log\log n)\) and then applying the mean-value theorem to \(1/\log x\) at \(x=\log n\). This interval contains \(R(n)\).
+
+At each birth \(k\), the cardinality of the bare selected subset stochastically dominates \(\mathrm{Bin}(k,b_k)\) by the same monotone likelihood-ratio comparison. Couple the cardinalities with a single uniform quantile and choose the initial segments of an independent random permutation as the subsets. Repeat these choices independently at all births. This produces an independent Bernoulli(\(b_k\)) subset of all earlier vertices contained in the bare auxiliary selected subset. In this lower graph incoming edge probabilities depend only on the birth label and edges are independent. Work on a dyadic block \([N,2N)\). Put \(L=\lceil6\log N/b_{3N}\rceil\), and take centres \(i\) whose windows \([i-L,i+L]\) are disjoint and contained in that block. There are at least \(cN/L\) such centres for large \(N\). The event that \(i\) is a post within its own window has probability at least
+\[
+ \prod_{s=1}^{L}\!\big[1-(1-b_{3N})^s\big]^2
+ \ \ge\ \exp[-\pi^2/(3b_{3N})].
+\]
+For the inequality use \((1-b)^s\le e^{-bs}\) and bound the sum of the decreasing positive function \(-\log(1-e^{-bx})\) at positive integers by its integral on \((0,\infty)\), equal to \(\pi^2/(6b)\) by termwise integration. The local events are independent. Since \(1/b_{3N}=1+\log\log(3N+e^e)\), a Chernoff bound gives at least \(cN/[L(\log N)^{\pi^2/3}]\) successful centres except on a sequence of events summable in the dyadic index.
+
+With summably high probability every local success is a global post. For past vertices \(h<i-L\), failure to select an outgoing edge into \(\{h+1,\ldots,i\}\) has probability at most \(e^{-(i-h)b_{3N}}\). For future births \(s\in(i+L,3N]\), missing all vertices \(i,\ldots,s-1\) has probability at most \(e^{-(s-i)b_{3N}}\). The union over all centres and both geometric tails costs \(O(N e^{-Lb_{3N}}/b_{3N})\). For \(s>3N\), \(s-i\ge s/3\); the remaining error is at most \(N\sum_{s>3N}e^{-sb_s/3}\), which is summable along dyadic blocks. If none of these failures occurs, induction gives paths to every later and from every earlier vertex. Borel--Cantelli proves the post lower count on dyadic blocks, and monotonicity gives the displayed count for all large \(N\). Adding directed edges preserves posts.
+
+To transfer the ratio bound to a growing number of births, let \(w_j=A_j(n)\). If their odds \(w_{j+1}/w_j\) lie in \([r_-,r_+]\), monotone likelihood ratios bracket the nonempty auxiliary subset's cardinality by binomial laws with probabilities \(p_\pm=r_\pm/(1+r_\pm)\), conditional on being positive. Include the target \(b_n\) in these bounds. For a birth with \(k\) possible predecessors, the expected positive binomial size is \(m_k(p)=kp/(1-(1-p)^k)\). Its increments are bounded by \(k\) times increments in \(p\), since \(m_k(p)-kp=k(1-p)^k/\sum_{j<k}(1-p)^j\) decreases with \(p\). A common quantile and common permutation match subsets with probability at least \(1-k(p_+-p_-)\): when the two extremal sizes agree all intermediate choices agree. Summing over \(k\le\sqrt{\log n}\) proves the stated history approximation, since the compact ratio range is bounded by the ordinary ratio range above.
+
+Conversely every genuine post at label \(i\ge1\) requires a direct edge \(i-1\to i\), because an intermediate label cannot intervene. These indicators are independent across births. Their expectations are the inclusion probabilities \(A_1(i-1)/(A_0(i-1)+A_1(i-1))\to0\) by the ratio estimate. The bounded independent strong law gives their density zero. Infinite post count and zero density imply the sample-mean gap claim.
+
+Finally condition on a post of ancestry \(n\). Every effective birth chooses a nonempty subset of the \(k\) extant era vertices with weights \(A_j(n)\). Put \(L'=\lfloor(\log\log n)/3\rfloor\). The uniform ratio estimate gives an upper bound \(r'=2/\log\log n\) on all adjacent weight ratios needed up to \(L'\). For \(k\le L'\) the probability of choosing \emph{only} the era root is at least
+\[
+ \frac{r'}{(1+r')^k-1}\ge\frac{1}{e k},
+\]
+as \(k r'\le1\). This event is independent across births. If it occurs at a birth later than \(K_n\) then every nonroot vertex up to \(K_n\) is incomparable with that newborn, so none is a post. Thus the probability that the next post occurs within \(K_n\le L'\) births is at most
+\[
+ \exp\!\left[-\frac1e\sum_{k=K_n+1}^{L'}\frac1k\right]
+ \le \left(\frac{K_n+1}{L'+1}\right)^{1/e}.
+\]
+Conditioning on the future event making \(n\) a post gives independent nonempty within-era subsets: after summing over the \(n\) older vertices their weight is \(A_j(n)\) for a specified subset of size \(j\). This deduction is valid for each \(n\). Its post event has strictly positive probability under the comparison graph (the future infinite product converges since \(s b_s\) grows faster than \(\sqrt{s}\)).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{MORS} X. Mart\'in, D. O'Connor, D. Rideout and R. D. Sorkin, Phys. Rev. D \textbf{63}, 084026 (2001). \href{https://doi.org/10.1103/PhysRevD.63.084026}{doi:10.1103/PhysRevD.63.084026}.
+\bibitem{Sorkin} R. D. Sorkin, Indications of causal set cosmology, Int. J. Theor. Phys. \textbf{39}, 1731--1736 (2000). \href{https://doi.org/10.1023/A:1003629312096}{doi:10.1023/A:1003629312096}.
+\bibitem{AM} A. Ash and P. McDonald, Random partial orders, posts, and the causal set approach to discrete quantum gravity, J. Math. Phys. \textbf{46}, 062502 (2005). \href{https://doi.org/10.1063/1.1922070}{doi:10.1063/1.1922070}.
+\bibitem{Ahmed2010} M. Ahmed and D. Rideout, Indications of de Sitter spacetime from classical sequential growth dynamics of causal sets, Phys. Rev. D \textbf{81}, 083528 (2010), Sec. II.C. \href{https://doi.org/10.1103/PhysRevD.81.083528}{doi:10.1103/PhysRevD.81.083528}.
+\bibitem{dowkerICTS} F. Dowker, \emph{A dialogue between the mathematics and physics of discrete spacetime}, lecture slides, ICTS, Bengaluru (2025), slides 8--10. \href{https://www.icts.res.in/sites/default/files/seminar\%20doc\%20files/ICTS\%20Bengaluru\%202025\%20new\%20\%281\%29.pdf}{Lecture slides}.
+\bibitem{ABBJ} N. Alon, B. Bollob\'as, G. Brightwell and S. Janson, Linear extensions of a random partial order, Ann. Appl. Probab. \textbf{4}, 108--123 (1994). \href{https://doi.org/10.1214/aoap/1177005202}{doi:10.1214/aoap/1177005202}.
+\bibitem{BL} G. Brightwell and M. Luczak, The mathematics of causal sets, in \emph{Recent Trends in Combinatorics}, IMA Vol. Math. Appl. 159, Springer, 339--365 (2016). \href{https://doi.org/10.1007/978-3-319-24298-9_15}{doi:10.1007/978-3-319-24298-9\_15}.
+\end{thebibliography}
+\end{document}
